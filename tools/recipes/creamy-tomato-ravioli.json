@@ -1,0 +1,126 @@
+{
+  "slug": "creamy-tomato-ravioli",
+  "title": "Creamy Tomato Ravioli",
+  "description": "Spinach and ricotta ravioli in a silky tomato cream sauce with sliced garlic and a splash of vodka or white wine, finished with lemon, parmesan, parsley and black pepper.",
+  "image": "creamy-tomato-ravioli.jpg",
+  "alt": "Spinach and ricotta ravioli in a creamy tomato sauce, topped with parmesan, parsley, black pepper and a basil sprig",
+  "datePublished": "2026-11-24",
+  "prepTime": "PT5M",
+  "cookTime": "PT15M",
+  "totalTime": "PT20M",
+  "servings": 2,
+  "calories": 840,
+  "maxServings": 6,
+  "recipeCategory": "Main Course",
+  "recipeCuisine": "Italian",
+  "keywords": "creamy tomato ravioli, tomato cream sauce, vodka sauce, spinach and ricotta ravioli, quick pasta, date night dinner, vegetarian pasta",
+  "quickStats": "20 mins • Single Night",
+  "intro": [
+    "Spinach and ricotta ravioli in a silky tomato cream sauce with sliced garlic and a splash of vodka or white wine, finished with lemon, parmesan, parsley and black pepper.",
+    "The sauce gets its depth from frying the tomato paste until it darkens, then deglazing with a splash of alcohol to lift all the caramelised bits off the pan. Cream turns it rich and glossy, and a squeeze of lemon at the end keeps it from feeling heavy.",
+    "Using store-bought fresh ravioli means it's on the table in about 20 minutes, which makes it an easy dinner for two that still feels a little special."
+  ],
+  "ingredients": [
+    {
+      "heading": "Ravioli",
+      "items": [
+        [400, "g", "fresh spinach and ricotta ravioli"],
+        [1, "tbsp", "olive oil"],
+        [1, "", "small brown onion, finely diced"],
+        [3, "", "garlic cloves, thinly sliced"],
+        [3, "tbsp", "tomato paste"],
+        [60, "ml", "vodka or dry white wine"],
+        [125, "ml", "thickened cream"],
+        [0.5, "tsp", "salt"],
+        [1, "tbsp", "lemon juice, to finish"]
+      ]
+    },
+    {
+      "heading": "To Serve",
+      "items": [
+        [20, "g", "parmesan, finely grated"],
+        [2, "tbsp", "fresh parsley, chopped"],
+        [0.5, "tsp", "cracked black pepper"],
+        [1, "", "small sprig of basil (optional)"]
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Put the water on",
+      "Bring a large pot of well-salted water to the boil for the ravioli."
+    ],
+    [
+      "Soften the onion",
+      "Heat the olive oil in a large frying pan over medium heat. Add the onion with a pinch of the salt and cook for 4-5 minutes, stirring, until soft and translucent."
+    ],
+    [
+      "Add the garlic",
+      "Add the sliced garlic and cook for 1 minute until fragrant and just starting to turn golden. Don't let it brown, or it will turn bitter."
+    ],
+    [
+      "Fry the tomato paste",
+      "Stir in the tomato paste and cook for 2 minutes, stirring often, until it darkens to a deep brick red. This caramelises the paste and gives the sauce its depth."
+    ],
+    [
+      "Deglaze",
+      "Pour in the vodka or white wine and scrape up the browned bits from the bottom of the pan. Let it bubble for about 1 minute until the alcohol smell has cooked off and it has mostly reduced."
+    ],
+    [
+      "Add the cream",
+      "Reduce the heat to low and stir in the cream and the rest of the salt. Simmer gently for 2 minutes until smooth and slightly thickened."
+    ],
+    [
+      "Cook the ravioli",
+      "Meanwhile, cook the ravioli according to the packet, usually 3-4 minutes. Scoop out a mug of the pasta water, then drain gently."
+    ],
+    [
+      "Toss together",
+      "Add the ravioli to the sauce with a splash of pasta water and toss gently until every piece is coated and the sauce is glossy. Add more pasta water if it's too thick."
+    ],
+    [
+      "Finish and serve",
+      "Take the pan off the heat and stir through the lemon juice. Taste and adjust the salt. Serve topped with parmesan, parsley, plenty of cracked black pepper and a sprig of basil."
+    ]
+  ],
+  "nutrients": "Spinach and ricotta ravioli brings protein, calcium and some iron, and tomato paste is a concentrated source of lycopene, which is easier to absorb when cooked with fats like olive oil and cream. Parmesan adds extra protein and calcium, and the lemon and parsley add a little vitamin C.",
+  "swaps": [
+    [
+      "Different ravioli",
+      "any filled pasta works: try pumpkin, mushroom, beef or cheese tortellini."
+    ],
+    [
+      "No alcohol",
+      "deglaze with 60ml of pasta water or vegetable stock and an extra squeeze of lemon."
+    ],
+    [
+      "Add some heat",
+      "add a pinch of chilli flakes with the garlic."
+    ],
+    [
+      "Add protein or veg",
+      "toss through cooked chicken, crispy pancetta or a couple of handfuls of baby spinach at the end."
+    ],
+    [
+      "Lighter version",
+      "use light cooking cream, or half cream and half milk, and simmer a minute longer to thicken."
+    ]
+  ],
+  "related": [
+    [
+      "carbonara",
+      "Authentic Spaghetti Carbonara",
+      "another rich, quick pasta for two."
+    ],
+    [
+      "prawn-pasta",
+      "Garlic Chilli Prawn Pasta",
+      "a fresh, garlicky pasta for a single night in."
+    ],
+    [
+      "one-pot-creamy-paprika-beef-pasta",
+      "One Pot Creamy Paprika Beef Pasta",
+      "another creamy tomato-based pasta, with beef."
+    ]
+  ]
+}

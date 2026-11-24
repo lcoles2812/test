@@ -1246,5 +1246,37 @@
       "0.25 cups fresh coriander, chopped",
       "1 green chilli, thinly sliced"
     ]
+  },
+  {
+    "title": "Creamy Tomato Ravioli",
+    "url": "recipes/creamy-tomato-ravioli.html",
+    "image": "images/creamy-tomato-ravioli.jpg",
+    "time": "20 mins",
+    "servings": 2,
+    "category": "single night",
+    "excerpt": "Spinach and ricotta ravioli in a silky tomato cream sauce, finished with lemon, parmesan, parsley and black pepper.",
+    "tags": [
+      "quick",
+      "pasta",
+      "italian",
+      "vegetarian-friendly",
+      "date night"
+    ],
+    "search": "creamy tomato ravioli spinach ricotta tomato paste vodka white wine cream garlic onion lemon parmesan parsley black pepper basil italian pasta quick date night vegetarian",
+    "ingredients": [
+      "400g fresh spinach and ricotta ravioli",
+      "1 tbsp olive oil",
+      "1 small brown onion, finely diced",
+      "3 garlic cloves, thinly sliced",
+      "3 tbsp tomato paste",
+      "60ml vodka or dry white wine",
+      "125ml thickened cream",
+      "0.5 tsp salt",
+      "1 tbsp lemon juice, to finish",
+      "20g parmesan, finely grated",
+      "2 tbsp fresh parsley, chopped",
+      "0.5 tsp cracked black pepper",
+      "1 small sprig of basil (optional)"
+    ]
   }
 ]
