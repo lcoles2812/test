@@ -785,7 +785,9 @@ function initCollectionGrid() {
         .then(recipes => {
             const matches = recipes
                 .filter(recipe => collectionMatches(recipe, config))
-                .sort((a, b) => a.title.localeCompare(b.title));
+                .sort((a, b) => config.sort === "cost"
+                    ? (a.costPerServe ?? 999) - (b.costPerServe ?? 999)
+                    : a.title.localeCompare(b.title));
 
             const countEl = document.getElementById("collectionCount");
             if (countEl) {
@@ -844,6 +846,13 @@ function collectionMatches(recipe, config) {
     if (config.maxServings) {
         return typeof recipe.servings === "number" && recipe.servings <= config.maxServings;
     }
+    if (config.maxCost) {
+        return typeof recipe.costPerServe === "number" && recipe.costPerServe < config.maxCost;
+    }
+    if (config.ingredient) {
+        const pattern = new RegExp(config.ingredient, "i");
+        return (recipe.ingredients || []).some(item => pattern.test(item));
+    }
     return false;
 }
 
@@ -860,7 +869,11 @@ function createCollectionRecipeCard(recipe) {
         <div class="recipe-content">
             <h3>${recipe.title}</h3>
             <p>${recipe.excerpt || ""}</p>
-            <div class="collection-recipe-meta">${recipe.time || ""}</div>
+            <div class="collection-recipe-meta">${[
+                recipe.time,
+                recipe.protein ? `${recipe.protein}g protein` : "",
+                recipe.costPerServe ? `~$${Number(recipe.costPerServe).toFixed(2)} a serve` : ""
+            ].filter(Boolean).join(" • ")}</div>
             <span class="tag">${displayTag}</span>
         </div>
     `;

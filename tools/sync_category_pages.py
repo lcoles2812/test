@@ -12,6 +12,8 @@ It also:
 - makes small card-sized copies of recipe photos in images/thumbs/ (cards are
   only ~220px tall, so they don't need the full-size photo), and points the
   cards on these pages at them;
+- shows protein and estimated cost per serve (the "protein" and
+  "costPerServe" fields in recipes.json) on recipe pages and cards;
 - writes the recipe cards straight into the HTML of the collection pages
   (High Protein, Fast, ...), so search engines see the recipes and links
   without having to run JavaScript.
@@ -46,6 +48,9 @@ COLLECTIONS = [
     ("meal-prep.html", {"tag": "meal prep"}),
     ("dinner-for-two.html", {"maxServings": 2}),
     ("party-food.html", {"tag": "sharing"}),
+    ("cheap-dinners.html", {"maxCost": 5, "sort": "cost"}),
+    ("beef-mince-recipes.html", {"ingredient": r"beef mince|bolognese sauce"}),
+    ("chicken-thigh-recipes.html", {"ingredient": r"chicken thigh"}),
 ]
 THUMB_WIDTH = 800
 
@@ -85,7 +90,20 @@ def collection_matches(recipe, config):
         return config["tag"] in recipe.get("tags", [])
     if "maxServings" in config:
         return isinstance(recipe.get("servings"), (int, float)) and recipe["servings"] <= config["maxServings"]
+    if "maxCost" in config:
+        return isinstance(recipe.get("costPerServe"), (int, float)) and recipe["costPerServe"] < config["maxCost"]
+    if "ingredient" in config:
+        return any(re.search(config["ingredient"], i, re.I) for i in recipe.get("ingredients", []))
     return False
+
+
+def card_meta(recipe):
+    parts = [recipe.get("time", "")]
+    if recipe.get("protein"):
+        parts.append(f'{recipe["protein"]}g protein')
+    if recipe.get("costPerServe"):
+        parts.append(f'~{fmt_cost(recipe["costPerServe"])} a serve')
+    return " • ".join(p for p in parts if p)
 
 
 def build_collection_card(recipe, index):
@@ -99,7 +117,7 @@ def build_collection_card(recipe, index):
         f'      <div class="recipe-content">\n'
         f'        <h3>{e(recipe["title"])}</h3>\n'
         f'        <p>{e(recipe.get("excerpt", ""))}</p>\n'
-        f'        <div class="collection-recipe-meta">{e(recipe.get("time", ""))}</div>\n'
+        f'        <div class="collection-recipe-meta">{e(card_meta(recipe))}</div>\n'
         f'        <span class="tag">{e(tag[:1].upper() + tag[1:])}</span>\n'
         f'      </div>\n'
         f'    </a>\n'
@@ -109,6 +127,8 @@ def build_collection_card(recipe, index):
 def sync_collection(filename, config, recipes):
     page = open(filename, encoding="utf-8").read()
     matches = sorted((r for r in recipes if collection_matches(r, config)), key=lambda r: r["title"].casefold())
+    if config.get("sort") == "cost":
+        matches.sort(key=lambda r: r.get("costPerServe", 999))
     cards = "".join(build_collection_card(r, i) for i, r in enumerate(matches))
     grid = f'<div class="recipe-grid" id="collectionGrid">\n{cards}  </div>\n</main>'
     page, n = re.subn(r'<div class="recipe-grid" id="collectionGrid">.*?</div>\s*</main>',
@@ -138,6 +158,49 @@ def sync_collection(filename, config, recipes):
         page = page.replace("</head>", block + "</head>", 1)
     open(filename, "w", encoding="utf-8").write(page)
     print(f"{filename}: {len(matches)} recipes")
+
+
+def fmt_cost(value):
+    return f"${value:.2f}"
+
+
+def highlights_html(recipe):
+    items = []
+    if recipe.get("protein"):
+        items.append(f'<li><strong>{recipe["protein"]}g</strong> protein a serve</li>')
+    if recipe.get("costPerServe"):
+        items.append(f'<li title="Estimated at typical Australian supermarket prices">'
+                     f'<strong>~{fmt_cost(recipe["costPerServe"])}</strong> a serve</li>')
+    if not items:
+        return ""
+    return '<ul class="recipe-highlights" aria-label="Per serve">' + "".join(items) + "</ul>\n"
+
+
+def sync_recipe_highlights(recipes):
+    """Show protein and estimated cost per serve on each recipe page, and add protein to its structured data."""
+    updated = 0
+    for recipe in recipes:
+        path = recipe["url"]
+        if not os.path.exists(path):
+            continue
+        page = original = open(path, encoding="utf-8").read()
+        block = highlights_html(recipe)
+        page = re.sub(r'[ \t]*<ul class="recipe-highlights".*?</ul>\n', "", page, flags=re.S)
+        if block:
+            page, n = re.subn(r'(\n)([ \t]*)(<div class="recipe-share">)',
+                              lambda m: m.group(1) + m.group(2) + block + m.group(2) + m.group(3), page, count=1)
+            if not n:
+                print(f"  note: no share buttons in {path}, so protein/cost not shown there")
+        if recipe.get("protein"):
+            protein = f'"proteinContent": "{recipe["protein"]} g"'
+            if '"proteinContent"' in page:
+                page = re.sub(r'"proteinContent": "[^"]*"', protein, page, count=1)
+            else:
+                page = re.sub(r'("calories": "[^"]*")', lambda m: m.group(1) + ", " + protein, page, count=1)
+        if page != original:
+            open(path, "w", encoding="utf-8").write(page)
+            updated += 1
+    print(f"recipe pages: protein/cost updated on {updated}")
 
 
 def image_size_attrs(path):
@@ -209,6 +272,7 @@ def main():
 
     for filename, config in COLLECTIONS:
         sync_collection(filename, config, recipes)
+    sync_recipe_highlights(recipes)
 
 
 if __name__ == "__main__":

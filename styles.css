@@ -2400,3 +2400,69 @@ footer .footer-copy {
         height: min(74vh, 520px);
     }
 }
+/* Per-serve protein and cost on recipe pages (written by tools/sync_category_pages.py) */
+.recipe-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-highlights li {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #fff4f1;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.recipe-highlights strong {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Intro and tips under each collection grid */
+.collection-about {
+    padding-top: 0;
+    margin-bottom: 64px;
+}
+
+.collection-about > * {
+    max-width: 760px;
+}
+
+.collection-about p,
+.collection-about li {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.collection-about p + p {
+    margin-top: 12px;
+}
+
+.collection-about a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.collection-about ul {
+    margin-top: 8px;
+    padding-left: 20px;
+}
+
+.collection-about li + li {
+    margin-top: 6px;
+}
+
+.seo-link-grid + .seo-hub-heading {
+    margin-top: 36px;
+}
+
+.collection-about h3 {
+    margin-top: 24px;
+    font-size: 1.05rem;
+}
