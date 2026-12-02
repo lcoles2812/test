@@ -1360,3 +1360,63 @@ function initChatUI(config) {
         }
     });
 }
+
+// ---------------------------------------------------------------------------
+// Email sign-up box. Hidden until a form address is set in
+// window.COMMON_TABLE_NEWSLETTER.formAction (see scripts/chat-config.js).
+// Shown at the end of recipe pages and on the Meal Planner.
+// ---------------------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+    const config = window.COMMON_TABLE_NEWSLETTER || {};
+    const action = String(config.formAction || "").trim();
+    if (!/^https:\/\//.test(action)) return;
+
+    let host = null;
+    let before = null;
+    const recipeHero = document.querySelector(".recipe-hero");
+    if (recipeHero) {
+        host = document.querySelector(".recipe-hero ~ .container");
+        const related = host && Array.from(host.querySelectorAll("h2.section-title"))
+            .find(h => h.textContent.trim() === "Related Recipes");
+        before = related || null;
+    } else if (/meal-planner\.html$/.test(window.location.pathname)) {
+        host = document.querySelector("main.container");
+    }
+    if (!host) return;
+
+    // Mailchimp names the email field EMAIL; Buttondown and most others use email.
+    const fieldName = /list-manage\.com/.test(action) ? "EMAIL" : "email";
+    const heading = config.heading || "Get a free weekly meal plan";
+    const blurb = config.blurb || "High-protein dinners under $5 a serve, with a shopping list, in your inbox every week. No spam, unsubscribe any time.";
+
+    const box = document.createElement("section");
+    box.className = "newsletter-signup";
+    box.setAttribute("aria-labelledby", "newsletterTitle");
+    box.innerHTML = `
+        <h2 id="newsletterTitle"></h2>
+        <p class="newsletter-blurb"></p>
+        <form class="newsletter-form" method="post" target="_blank" rel="noopener">
+            <label class="visually-hidden" for="newsletterEmail">Email address</label>
+            <input id="newsletterEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+            <button type="submit">Sign me up</button>
+        </form>
+        <p class="newsletter-thanks" hidden>Thanks! Check your inbox to confirm your subscription.</p>
+    `;
+    box.querySelector("h2").textContent = heading;
+    box.querySelector(".newsletter-blurb").textContent = blurb;
+    const form = box.querySelector("form");
+    form.action = action;
+    form.querySelector("input").name = fieldName;
+
+    form.addEventListener("submit", () => {
+        if (typeof window.gtag === "function") {
+            window.gtag("event", "sign_up", { method: "newsletter" });
+        }
+        setTimeout(() => {
+            form.hidden = true;
+            box.querySelector(".newsletter-thanks").hidden = false;
+        }, 50);
+    });
+
+    host.insertBefore(box, before);
+});

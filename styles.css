@@ -2466,3 +2466,75 @@ footer .footer-copy {
     margin-top: 24px;
     font-size: 1.05rem;
 }
+
+/* FAQ sections on recipe pages */
+.recipe-faq h3 {
+    margin-top: 18px;
+    font-size: 1.02rem;
+}
+
+.recipe-faq p {
+    margin-top: 6px;
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+/* Email sign-up box (scripts/nav.js) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.newsletter-signup {
+    margin: 48px 0;
+    padding: 28px;
+    border-radius: 18px;
+    background: #fff4f1;
+}
+
+.newsletter-signup h2 {
+    font-size: 1.4rem;
+}
+
+.newsletter-blurb {
+    margin-top: 8px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 560px;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.newsletter-form input {
+    flex: 1 1 220px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font: inherit;
+    background: #fff;
+}
+
+.newsletter-form button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.newsletter-thanks {
+    margin-top: 12px;
+    font-weight: 600;
+}

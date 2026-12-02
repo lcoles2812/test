@@ -19,3 +19,14 @@ window.COMMON_TABLE_CHAT_SETTINGS = {
 	difficulty: "intermediate",
 	temperature: 0.7
 };
+
+// Email sign-up box (shown on recipe pages and the Meal Planner).
+// It stays hidden until formAction is filled in. Paste ONE of these:
+//   Mailchimp:  Audience > Signup forms > Embedded forms, then copy the
+//               form's action address (it contains "list-manage.com").
+//   Buttondown: https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME
+window.COMMON_TABLE_NEWSLETTER = {
+	formAction: "",
+	heading: "Get a free weekly meal plan",
+	blurb: "High-protein dinners under $5 a serve, with a shopping list, in your inbox every week. No spam, unsubscribe any time."
+};
