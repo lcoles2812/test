@@ -8,12 +8,24 @@ rebuilt from the cards so it always matches what visitors see.
 
 Cards for recipes that no longer belong on a page are reported, never removed.
 
+It also:
+- makes small card-sized copies of recipe photos in images/thumbs/ (cards are
+  only ~220px tall, so they don't need the full-size photo), and points the
+  cards on these pages at them;
+- shows protein and estimated cost per serve (the "protein" and
+  "costPerServe" fields in recipes.json) on recipe pages and cards;
+- writes the recipe cards straight into the HTML of the collection pages
+  (High Protein, Fast, ...), so search engines see the recipes and links
+  without having to run JavaScript.
+
 Run from the site root:  python3 tools/sync_category_pages.py
 """
 import html
 import json
+import os
 import re
 import sys
+from urllib.parse import quote, unquote
 
 SITE = "https://commontablekitchen.com.au/"
 PAGES = [
@@ -28,12 +40,185 @@ CARD_RE = re.compile(
 )
 
 
+COLLECTIONS = [
+    ("high-protein.html", {"tag": "high protein"}),
+    ("fresh.html", {"tag": "fresh"}),
+    ("fast.html", {"tag": "quick"}),
+    ("slow-cook.html", {"tag": "slow cook"}),
+    ("meal-prep.html", {"tag": "meal prep"}),
+    ("dinner-for-two.html", {"maxServings": 2}),
+    ("party-food.html", {"tag": "sharing"}),
+    ("cheap-dinners.html", {"maxCost": 5, "sort": "cost"}),
+    ("beef-mince-recipes.html", {"ingredient": r"beef mince|bolognese sauce"}),
+    ("chicken-thigh-recipes.html", {"ingredient": r"chicken thigh"}),
+]
+THUMB_WIDTH = 800
+
+
+def thumb_path(image):
+    """images/foo.jpg -> images/thumbs/foo.jpg, creating the thumbnail if needed."""
+    src = unquote(image)
+    if not src.startswith("images/") or src.startswith("images/thumbs/"):
+        return src
+    dest = "images/thumbs/" + src[len("images/"):]
+    if not os.path.exists(src):
+        return src
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return dest if os.path.exists(dest) else src
+    if not os.path.exists(dest) or os.path.getmtime(dest) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im)
+            if im.width > THUMB_WIDTH:
+                im = im.resize((THUMB_WIDTH, round(im.height * THUMB_WIDTH / im.width)), Image.LANCZOS)
+            im.convert("RGB").save(dest, "JPEG", quality=78, optimize=True, progressive=True)
+    return dest
+
+
+def thumbify_cards(page):
+    """Point existing section cards at their thumbnails, with matching width/height."""
+    def swap(m):
+        thumb = thumb_path(m.group(1))
+        return f'<img class="section-card-image" src="{html.escape(quote(thumb), quote=True)}"{image_size_attrs(thumb)}'
+    return re.sub(r'<img class="section-card-image" src="([^"]+)"(?: width="\d+" height="\d+")?', swap, page)
+
+
+def collection_matches(recipe, config):
+    if "tag" in config:
+        return config["tag"] in recipe.get("tags", [])
+    if "maxServings" in config:
+        return isinstance(recipe.get("servings"), (int, float)) and recipe["servings"] <= config["maxServings"]
+    if "maxCost" in config:
+        return isinstance(recipe.get("costPerServe"), (int, float)) and recipe["costPerServe"] < config["maxCost"]
+    if "ingredient" in config:
+        return any(re.search(config["ingredient"], i, re.I) for i in recipe.get("ingredients", []))
+    return False
+
+
+def card_meta(recipe):
+    parts = [recipe.get("time", "")]
+    if recipe.get("protein"):
+        parts.append(f'{recipe["protein"]}g protein')
+    if recipe.get("costPerServe"):
+        parts.append(f'~{fmt_cost(recipe["costPerServe"])} a serve')
+    return " • ".join(p for p in parts if p)
+
+
+def build_collection_card(recipe, index):
+    e = lambda text: html.escape(str(text), quote=True)
+    tag = (recipe.get("tags") or ["Recipe"])[0]
+    thumb = thumb_path(recipe["image"])
+    lazy = ' loading="lazy"' if index >= 3 else ""
+    return (
+        f'    <a class="recipe-card" href="{e(recipe["url"])}">\n'
+        f'      <img src="{e(quote(thumb))}"{image_size_attrs(thumb)} alt="{e(recipe["title"])}" class="recipe-image"{lazy}>\n'
+        f'      <div class="recipe-content">\n'
+        f'        <h3>{e(recipe["title"])}</h3>\n'
+        f'        <p>{e(recipe.get("excerpt", ""))}</p>\n'
+        f'        <div class="collection-recipe-meta">{e(card_meta(recipe))}</div>\n'
+        f'        <span class="tag">{e(tag[:1].upper() + tag[1:])}</span>\n'
+        f'      </div>\n'
+        f'    </a>\n'
+    )
+
+
+def sync_collection(filename, config, recipes):
+    page = open(filename, encoding="utf-8").read()
+    matches = sorted((r for r in recipes if collection_matches(r, config)), key=lambda r: r["title"].casefold())
+    if config.get("sort") == "cost":
+        matches.sort(key=lambda r: r.get("costPerServe", 999))
+    cards = "".join(build_collection_card(r, i) for i, r in enumerate(matches))
+    grid = f'<div class="recipe-grid" id="collectionGrid">\n{cards}  </div>\n</main>'
+    page, n = re.subn(r'<div class="recipe-grid" id="collectionGrid">.*?</div>\s*</main>',
+                      lambda m: grid, page, count=1, flags=re.S)
+    if not n:
+        sys.exit(f"No collection grid found in {filename}")
+    count = f'{len(matches)} recipe{"" if len(matches) == 1 else "s"}'
+    page = re.sub(r'(<p class="collection-count" id="collectionCount">).*?(</p>)',
+                  lambda m: m.group(1) + count + m.group(2), page, count=1)
+
+    heading = re.search(r"<h1>(.*?)</h1>", page, re.S)
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": html.unescape(heading.group(1).strip()) if heading else filename,
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": r["title"], "url": SITE + r["url"]}
+            for i, r in enumerate(matches)
+        ],
+    }
+    block = ('<script type="application/ld+json" id="collection-item-list">\n'
+             + json.dumps(schema, indent=2, ensure_ascii=False) + "\n</script>\n")
+    if 'id="collection-item-list"' in page:
+        page = re.sub(r'<script type="application/ld\+json" id="collection-item-list">.*?</script>\n',
+                      lambda m: block, page, count=1, flags=re.S)
+    else:
+        page = page.replace("</head>", block + "</head>", 1)
+    open(filename, "w", encoding="utf-8").write(page)
+    print(f"{filename}: {len(matches)} recipes")
+
+
+def fmt_cost(value):
+    return f"${value:.2f}"
+
+
+def highlights_html(recipe):
+    items = []
+    if recipe.get("protein"):
+        items.append(f'<li><strong>{recipe["protein"]}g</strong> protein a serve</li>')
+    if recipe.get("costPerServe"):
+        items.append(f'<li title="Estimated at typical Australian supermarket prices">'
+                     f'<strong>~{fmt_cost(recipe["costPerServe"])}</strong> a serve</li>')
+    if not items:
+        return ""
+    return '<ul class="recipe-highlights" aria-label="Per serve">' + "".join(items) + "</ul>\n"
+
+
+def sync_recipe_highlights(recipes):
+    """Show protein and estimated cost per serve on each recipe page, and add protein to its structured data."""
+    updated = 0
+    for recipe in recipes:
+        path = recipe["url"]
+        if not os.path.exists(path):
+            continue
+        page = original = open(path, encoding="utf-8").read()
+        block = highlights_html(recipe)
+        page = re.sub(r'[ \t]*<ul class="recipe-highlights".*?</ul>\n', "", page, flags=re.S)
+        if block:
+            page, n = re.subn(r'(\n)([ \t]*)(<div class="recipe-share">)',
+                              lambda m: m.group(1) + m.group(2) + block + m.group(2) + m.group(3), page, count=1)
+            if not n:
+                print(f"  note: no share buttons in {path}, so protein/cost not shown there")
+        if recipe.get("protein"):
+            protein = f'"proteinContent": "{recipe["protein"]} g"'
+            if '"proteinContent"' in page:
+                page = re.sub(r'"proteinContent": "[^"]*"', protein, page, count=1)
+            else:
+                page = re.sub(r'("calories": "[^"]*")', lambda m: m.group(1) + ", " + protein, page, count=1)
+        if page != original:
+            open(path, "w", encoding="utf-8").write(page)
+            updated += 1
+    print(f"recipe pages: protein/cost updated on {updated}")
+
+
+def image_size_attrs(path):
+    """width/height attributes for a local image, so the browser can reserve space."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return f' width="{im.width}" height="{im.height}"'
+    except Exception:
+        return ""
+
+
 def build_card(recipe):
     tag = (recipe.get("tags") or ["Recipe"])[0].title()
     e = lambda text: html.escape(text, quote=True)
     return (
         f'        <a class="card section-card" href="{recipe["url"]}">\n'
-        f'            <img class="section-card-image" src="{e(recipe["image"])}" alt="{e(recipe["title"])}" loading="lazy">\n'
+        f'            <img class="section-card-image" src="{e(quote(thumb_path(recipe["image"])))}"{image_size_attrs(thumb_path(recipe["image"]))} alt="{e(recipe["title"])}" loading="lazy">\n'
         f'            <div class="section-card-content">\n'
         f'                <h2>{e(recipe["title"])}</h2>\n'
         f'                <p>{e(recipe.get("excerpt", ""))}</p>\n'
@@ -76,6 +261,7 @@ def main():
             cards = CARD_RE.findall(page)
 
         page = rebuild_item_list(page, list_name, cards)
+        page = thumbify_cards(page)
         open(filename, "w", encoding="utf-8").write(page)
 
         stray = sorted(on_page - {r["url"] for r in wanted})
@@ -83,6 +269,10 @@ def main():
               + (f" ({', '.join(r['title'] for r in missing)})" if missing else ""))
         for url in stray:
             print(f"  note: {url} is on this page but its category says otherwise (add it to alsoIn to make that explicit)")
+
+    for filename, config in COLLECTIONS:
+        sync_collection(filename, config, recipes)
+    sync_recipe_highlights(recipes)
 
 
 if __name__ == "__main__":

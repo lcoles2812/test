@@ -110,7 +110,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261005">
+<link rel="stylesheet" href="styles.css?v=20261202">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDM7SCTG3K"></script>
 <script>
@@ -160,6 +160,9 @@
         <a href="meal-prep.html">Meal Prep</a>
         <a href="dinner-for-two.html">Dinner for Two</a>
         <a href="party-food.html">Party Food</a>
+        <a href="cheap-dinners.html">Under $5 a Serve</a>
+        <a href="beef-mince-recipes.html">Beef Mince</a>
+        <a href="chicken-thigh-recipes.html">Chicken Thigh</a>
       </div>
     </div>
 
@@ -217,7 +220,7 @@
             </div>
     
             <div class="about-image">
-                 <img src="images/chicken_tikka2.jpg"
+                 <img src="images/chicken_tikka2.jpg" width="1200" height="1170"
                      alt="Chicken Tikka Curry">
             </div>
     
@@ -370,6 +373,22 @@
                 <a class="seo-link-pill" href="recipes/thai-red-chicken-curry.html">Thai Red Chicken Curry</a>
                 <a class="seo-link-pill" href="recipes/creamy-tomato-ravioli.html">Creamy Tomato Ravioli</a>
             </div>
+
+            <div class="featured-heading seo-hub-heading">
+                <h2 class="section-title" id="collections-title">Recipe Collections</h2>
+            </div>
+            <div class="seo-link-grid" aria-labelledby="collections-title">
+                <a class="seo-link-pill" href="high-protein.html">High Protein Recipes</a>
+                <a class="seo-link-pill" href="cheap-dinners.html">Cheap Dinners Under $5</a>
+                <a class="seo-link-pill" href="meal-prep.html">Meal Prep Recipes</a>
+                <a class="seo-link-pill" href="fast.html">Quick Dinners</a>
+                <a class="seo-link-pill" href="fresh.html">Fresh &amp; Light</a>
+                <a class="seo-link-pill" href="slow-cook.html">Slow Cooked</a>
+                <a class="seo-link-pill" href="beef-mince-recipes.html">Beef Mince Recipes</a>
+                <a class="seo-link-pill" href="chicken-thigh-recipes.html">Chicken Thigh Recipes</a>
+                <a class="seo-link-pill" href="dinner-for-two.html">Dinner for Two</a>
+                <a class="seo-link-pill" href="party-food.html">Party Food</a>
+            </div>
         </section>
 
         </section>
@@ -439,7 +458,7 @@ function createRecipeCard(recipe) {
     const tags = (recipe.tags || []).slice(0, 1).map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ');
     
     card.innerHTML = `
-        <img src="${recipe.image || 'images/placeholder.png'}" alt="${recipe.title}" class="recipe-image" loading="lazy">
+        <img src="${(recipe.image || 'images/placeholder.png').replace(/^images\/(?!thumbs\/)/, 'images/thumbs/')}" alt="${recipe.title}" class="recipe-image" loading="lazy">
         <div class="recipe-content">
             <h3>${recipe.title}</h3>
             <p>${recipe.excerpt}</p>
@@ -631,7 +650,7 @@ if (urlQuery) {
 }
 
 // Fetch the site-wide index for better search coverage, bypassing stale cache
-fetch('recipes/recipes.json?v=20260806', { cache: 'no-store' })
+fetch('recipes/recipes.json?v=20261202')
     .then(r => r.json())
     .then(data => {
         recipeIndex = data;
@@ -645,6 +664,6 @@ fetch('recipes/recipes.json?v=20260806', { cache: 'no-store' })
 </script>
 
 <script src="scripts/chat-config.js?v=20260808"></script>
-<script src="scripts/nav.js?v=20260808"></script>
+<script src="scripts/nav.js?v=20261202"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="stylesheet" href="styles.css?v=20261005">
+<link rel="stylesheet" href="styles.css?v=20261202">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDM7SCTG3K"></script>
 <script>
@@ -44,6 +44,51 @@
 
 <script>
   window.COMMON_TABLE_COLLECTION = { tag: "sharing" };
+</script>
+<script type="application/ld+json" id="collection-item-list">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Party Food",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "BBQ Fish & King Prawns with Mango Orzo",
+      "url": "https://commontablekitchen.com.au/recipes/bbq-fish-prawns.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Classic Beef Burger",
+      "url": "https://commontablekitchen.com.au/recipes/beef-burger.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Crispy Chorizo Tacos",
+      "url": "https://commontablekitchen.com.au/recipes/chorizo-tacos.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Greek-Style Lamb Pitta",
+      "url": "https://commontablekitchen.com.au/recipes/lamb-pitta.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Korean Fried Chicken",
+      "url": "https://commontablekitchen.com.au/recipes/korean-fried-chicken.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Steak Tacos with Homemade Guac",
+      "url": "https://commontablekitchen.com.au/recipes/steak-tacos.html"
+    }
+  ]
+}
 </script>
 </head>
 
@@ -83,6 +128,9 @@
         <a href="meal-prep.html">Meal Prep</a>
         <a href="dinner-for-two.html">Dinner for Two</a>
         <a href="party-food.html">Party Food</a>
+        <a href="cheap-dinners.html">Under $5 a Serve</a>
+        <a href="beef-mince-recipes.html">Beef Mince</a>
+        <a href="chicken-thigh-recipes.html">Chicken Thigh</a>
       </div>
     </div>
 
@@ -95,9 +143,74 @@
 </header>
 
 <main class="container">
-  <p class="collection-count" id="collectionCount"></p>
-  <div class="recipe-grid" id="collectionGrid"></div>
+  <p class="collection-count" id="collectionCount">6 recipes</p>
+  <div class="recipe-grid" id="collectionGrid">
+    <a class="recipe-card" href="recipes/bbq-fish-prawns.html">
+      <img src="images/thumbs/bbq-fish-prawns-mango-orzo.jpg" width="800" height="874" alt="BBQ Fish &amp; King Prawns with Mango Orzo" class="recipe-image">
+      <div class="recipe-content">
+        <h3>BBQ Fish &amp; King Prawns with Mango Orzo</h3>
+        <p>Whole fish grilled in foil with garlic and ginger, butterflied king prawns in garlic chilli butter, and a mango orzo salad.</p>
+        <div class="collection-recipe-meta">45–55 mins • 47g protein • ~$13.35 a serve</div>
+        <span class="tag">Seafood</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/beef-burger.html">
+      <img src="images/thumbs/beef-burger.jpg" width="800" height="595" alt="Classic Beef Burger" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Classic Beef Burger</h3>
+        <p>Salt-and-pepper beef patties with melted cheddar, aioli, relish and fresh salad in a toasted brioche bun.</p>
+        <div class="collection-recipe-meta">20–25 mins • 40g protein • ~$4.55 a serve</div>
+        <span class="tag">Beef</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/chorizo-tacos.html">
+      <img src="images/thumbs/chorizo%20taco.jpg" width="800" height="836" alt="Crispy Chorizo Tacos" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Crispy Chorizo Tacos</h3>
+        <p>Pan-crisped chorizo tacos with melty cheese, red onion, coriander and fresh lime.</p>
+        <div class="collection-recipe-meta">25–30 mins • 34g protein • ~$5.20 a serve</div>
+        <span class="tag">Quick</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/lamb-pitta.html">
+      <img src="images/thumbs/lamb-pitta.jpg" width="800" height="809" alt="Greek-Style Lamb Pitta" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Greek-Style Lamb Pitta</h3>
+        <p>BBQ or oven-cooked lamb in homemade pittas with fresh salad and homemade tzatziki.</p>
+        <div class="collection-recipe-meta">45–60 mins • 40g protein • ~$6.60 a serve</div>
+        <span class="tag">Fresh</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/korean-fried-chicken.html">
+      <img src="images/thumbs/korean-fried-chicken.jpg" width="800" height="800" alt="Korean Fried Chicken" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Korean Fried Chicken</h3>
+        <p>Crispy fried chicken tossed in a sticky Korean-style chilli glaze, with oven/air-fry options.</p>
+        <div class="collection-recipe-meta">40–50 mins • 40g protein • ~$4.35 a serve</div>
+        <span class="tag">Comfort food</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/steak-tacos.html">
+      <img src="images/thumbs/steak-tacos.jpg" width="800" height="1067" alt="Steak Tacos with Homemade Guac" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Steak Tacos with Homemade Guac</h3>
+        <p>Seared, sliced steak in warm tortillas with chunky homemade guacamole, diced onion, coriander and lime.</p>
+        <div class="collection-recipe-meta">30–40 mins • 38g protein • ~$7.25 a serve</div>
+        <span class="tag">Tacos</span>
+      </div>
+    </a>
+  </div>
 </main>
+<section class="container collection-about">
+  <h2 class="section-title">Food for when people are over</h2>
+  <p>Shareable, crowd-pleasing recipes that work as a spread: tacos, <a href="recipes/korean-fried-chicken.html">Korean Fried Chicken</a>, burgers and a <a href="recipes/bbq-fish-prawns.html">BBQ Fish and King Prawns</a> feast for summer.</p>
+  <p>Use the servings slider on each recipe to scale up for a crowd.</p>
+  <h3 class="section-subtitle">Good to know</h3>
+  <ul>
+    <li>Make sauces, salsas and slaws ahead so you're only cooking the main on the night.</li>
+    <li>Tacos and burgers work well as build-your-own, which takes the pressure off you.</li>
+  </ul>
+</section>
 
 <footer>
     <div class="footer-social" aria-label="Common Table on social media">
@@ -121,6 +234,6 @@
 </footer>
 
 <script src="scripts/chat-config.js?v=20260808"></script>
-<script src="scripts/nav.js?v=20260808"></script>
+<script src="scripts/nav.js?v=20261202"></script>
 </body>
 </html>

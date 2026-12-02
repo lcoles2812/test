@@ -533,7 +533,7 @@ function initMealRoulette() {
             return `
                 <div class="roulette-slot${lockedClass}">
                     <a class="roulette-slot-link" href="${recipe.url}">
-                        <img class="roulette-slot-image" src="${recipe.image || 'images/placeholder.png'}" alt="${recipe.title}" loading="lazy">
+                        <img class="roulette-slot-image" src="${cardImage(recipe.image)}" alt="${recipe.title}" loading="lazy">
                         <div class="roulette-slot-overlay">
                             <h3 class="roulette-slot-title">${recipe.title}</h3>
                         </div>
@@ -704,7 +704,7 @@ function initMealRoulette() {
         fillSlots(false);
     });
 
-    fetch("recipes/recipes.json", { cache: "no-store" })
+    fetch("recipes/recipes.json")
         .then(response => {
             if (!response.ok) throw new Error(`Recipe index request failed: ${response.status}`);
             return response.json();
@@ -769,9 +769,13 @@ function initCollectionGrid() {
     const grid = document.getElementById("collectionGrid");
     if (!grid) return;
 
+    // tools/sync_category_pages.py writes the cards into the page itself so search
+    // engines can see them; only build them here if that hasn't been done.
+    if (grid.querySelector(".recipe-card")) return;
+
     const config = window.COMMON_TABLE_COLLECTION || {};
 
-    fetch("recipes/recipes.json", { cache: "no-store" })
+    fetch("recipes/recipes.json")
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Recipe index request failed: ${response.status}`);
@@ -781,7 +785,9 @@ function initCollectionGrid() {
         .then(recipes => {
             const matches = recipes
                 .filter(recipe => collectionMatches(recipe, config))
-                .sort((a, b) => a.title.localeCompare(b.title));
+                .sort((a, b) => config.sort === "cost"
+                    ? (a.costPerServe ?? 999) - (b.costPerServe ?? 999)
+                    : a.title.localeCompare(b.title));
 
             const countEl = document.getElementById("collectionCount");
             if (countEl) {
@@ -826,12 +832,26 @@ function addCollectionItemListSchema(recipes) {
     document.head.appendChild(script);
 }
 
+// Cards are small, so use the card-sized copy in images/thumbs/
+// (made by tools/sync_category_pages.py) rather than the full photo.
+function cardImage(src) {
+    if (!src) return "images/placeholder.png";
+    return String(src).replace(/^\.\//, "").replace(/^images\/(?!thumbs\/)/, "images/thumbs/");
+}
+
 function collectionMatches(recipe, config) {
     if (config.tag) {
         return (recipe.tags || []).includes(config.tag);
     }
     if (config.maxServings) {
         return typeof recipe.servings === "number" && recipe.servings <= config.maxServings;
+    }
+    if (config.maxCost) {
+        return typeof recipe.costPerServe === "number" && recipe.costPerServe < config.maxCost;
+    }
+    if (config.ingredient) {
+        const pattern = new RegExp(config.ingredient, "i");
+        return (recipe.ingredients || []).some(item => pattern.test(item));
     }
     return false;
 }
@@ -845,11 +865,15 @@ function createCollectionRecipeCard(recipe) {
     const displayTag = primaryTag.charAt(0).toUpperCase() + primaryTag.slice(1);
 
     card.innerHTML = `
-        <img src="${recipe.image || 'images/placeholder.png'}" alt="${recipe.title}" class="recipe-image" loading="lazy">
+        <img src="${cardImage(recipe.image)}" alt="${recipe.title}" class="recipe-image" loading="lazy">
         <div class="recipe-content">
             <h3>${recipe.title}</h3>
             <p>${recipe.excerpt || ""}</p>
-            <div class="collection-recipe-meta">${recipe.time || ""}</div>
+            <div class="collection-recipe-meta">${[
+                recipe.time,
+                recipe.protein ? `${recipe.protein}g protein` : "",
+                recipe.costPerServe ? `~$${Number(recipe.costPerServe).toFixed(2)} a serve` : ""
+            ].filter(Boolean).join(" • ")}</div>
             <span class="tag">${displayTag}</span>
         </div>
     `;
@@ -1090,7 +1114,7 @@ function initRelatedRecipes() {
 
     const currentBasename = window.location.pathname.split("/").pop();
 
-    fetch("recipes.json", { cache: "no-store" })
+    fetch("recipes.json")
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Recipe index request failed: ${response.status}`);
@@ -1160,7 +1184,7 @@ function createRelatedRecipeCard(recipe) {
     card.className = "recipe-card related-recipe-card";
     card.href = getRecipeBasename(recipe.url);
 
-    const imageSrc = recipe.image ? `../${String(recipe.image).replace(/^\.\//, "")}` : "../images/placeholder.png";
+    const imageSrc = `../${cardImage(recipe.image)}`;
     const primaryTag = (recipe.tags || [])[0] || "Recipe";
     const displayTag = primaryTag.charAt(0).toUpperCase() + primaryTag.slice(1);
 
