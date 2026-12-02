@@ -15,6 +15,16 @@ import json
 import sys
 from urllib.parse import quote
 
+
+def image_size_attrs(path):
+    """width/height attributes for a local image, so the browser can reserve space."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return f' width="{im.width}" height="{im.height}"'
+    except Exception:
+        return ""
+
 SITE = "https://commontablekitchen.com.au/"
 SHORT_UNITS = {"", "g", "kg", "ml", "l"}
 
@@ -92,7 +102,7 @@ def render(spec):
         "datePublished": spec["datePublished"],
         "description": desc,
         "image": image_url,
-        "author": {"@type": "Person", "name": "Common Table"},
+        "author": {"@type": "Organization", "name": "Common Table", "url": SITE},
         "prepTime": spec["prepTime"],
         "cookTime": spec["cookTime"],
         "totalTime": spec["totalTime"],
@@ -165,7 +175,7 @@ def render(spec):
     </button>
 </div>
   </div>
-  <img class="recipe-hero-image" src="../images/{esc(spec['image'])}" alt="{esc(spec['alt'])}" loading="eager" fetchpriority="high">
+  <img class="recipe-hero-image" src="../images/{esc(spec['image'])}"{image_size_attrs('images/' + spec['image'])} alt="{esc(spec['alt'])}" loading="eager" fetchpriority="high">
 </section>
 
 <div class="container">

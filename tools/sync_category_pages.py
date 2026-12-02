@@ -14,6 +14,7 @@ import html
 import json
 import re
 import sys
+from urllib.parse import unquote
 
 SITE = "https://commontablekitchen.com.au/"
 PAGES = [
@@ -28,12 +29,22 @@ CARD_RE = re.compile(
 )
 
 
+def image_size_attrs(path):
+    """width/height attributes for a local image, so the browser can reserve space."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return f' width="{im.width}" height="{im.height}"'
+    except Exception:
+        return ""
+
+
 def build_card(recipe):
     tag = (recipe.get("tags") or ["Recipe"])[0].title()
     e = lambda text: html.escape(text, quote=True)
     return (
         f'        <a class="card section-card" href="{recipe["url"]}">\n'
-        f'            <img class="section-card-image" src="{e(recipe["image"])}" alt="{e(recipe["title"])}" loading="lazy">\n'
+        f'            <img class="section-card-image" src="{e(recipe["image"])}"{image_size_attrs(unquote(recipe["image"]))} alt="{e(recipe["title"])}" loading="lazy">\n'
         f'            <div class="section-card-content">\n'
         f'                <h2>{e(recipe["title"])}</h2>\n'
         f'                <p>{e(recipe.get("excerpt", ""))}</p>\n'
