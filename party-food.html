@@ -45,6 +45,51 @@
 <script>
   window.COMMON_TABLE_COLLECTION = { tag: "sharing" };
 </script>
+<script type="application/ld+json" id="collection-item-list">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Party Food",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "BBQ Fish & King Prawns with Mango Orzo",
+      "url": "https://commontablekitchen.com.au/recipes/bbq-fish-prawns.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Classic Beef Burger",
+      "url": "https://commontablekitchen.com.au/recipes/beef-burger.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Crispy Chorizo Tacos",
+      "url": "https://commontablekitchen.com.au/recipes/chorizo-tacos.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Greek-Style Lamb Pitta",
+      "url": "https://commontablekitchen.com.au/recipes/lamb-pitta.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Korean Fried Chicken",
+      "url": "https://commontablekitchen.com.au/recipes/korean-fried-chicken.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Steak Tacos with Homemade Guac",
+      "url": "https://commontablekitchen.com.au/recipes/steak-tacos.html"
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
@@ -95,8 +140,63 @@
 </header>
 
 <main class="container">
-  <p class="collection-count" id="collectionCount"></p>
-  <div class="recipe-grid" id="collectionGrid"></div>
+  <p class="collection-count" id="collectionCount">6 recipes</p>
+  <div class="recipe-grid" id="collectionGrid">
+    <a class="recipe-card" href="recipes/bbq-fish-prawns.html">
+      <img src="images/thumbs/bbq-fish-prawns-mango-orzo.jpg" width="800" height="874" alt="BBQ Fish &amp; King Prawns with Mango Orzo" class="recipe-image">
+      <div class="recipe-content">
+        <h3>BBQ Fish &amp; King Prawns with Mango Orzo</h3>
+        <p>Whole fish grilled in foil with garlic and ginger, butterflied king prawns in garlic chilli butter, and a mango orzo salad.</p>
+        <div class="collection-recipe-meta">45–55 mins</div>
+        <span class="tag">Seafood</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/beef-burger.html">
+      <img src="images/thumbs/beef-burger.jpg" width="800" height="595" alt="Classic Beef Burger" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Classic Beef Burger</h3>
+        <p>Salt-and-pepper beef patties with melted cheddar, aioli, relish and fresh salad in a toasted brioche bun.</p>
+        <div class="collection-recipe-meta">20–25 mins</div>
+        <span class="tag">Beef</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/chorizo-tacos.html">
+      <img src="images/thumbs/chorizo%20taco.jpg" width="800" height="836" alt="Crispy Chorizo Tacos" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Crispy Chorizo Tacos</h3>
+        <p>Pan-crisped chorizo tacos with melty cheese, red onion, coriander and fresh lime.</p>
+        <div class="collection-recipe-meta">25–30 mins</div>
+        <span class="tag">Quick</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/lamb-pitta.html">
+      <img src="images/thumbs/lamb-pitta.jpg" width="800" height="809" alt="Greek-Style Lamb Pitta" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Greek-Style Lamb Pitta</h3>
+        <p>BBQ or oven-cooked lamb in homemade pittas with fresh salad and homemade tzatziki.</p>
+        <div class="collection-recipe-meta">45–60 mins</div>
+        <span class="tag">Fresh</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/korean-fried-chicken.html">
+      <img src="images/thumbs/korean-fried-chicken.jpg" width="800" height="800" alt="Korean Fried Chicken" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Korean Fried Chicken</h3>
+        <p>Crispy fried chicken tossed in a sticky Korean-style chilli glaze, with oven/air-fry options.</p>
+        <div class="collection-recipe-meta">40–50 mins</div>
+        <span class="tag">Comfort food</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/steak-tacos.html">
+      <img src="images/thumbs/steak-tacos.jpg" width="800" height="1067" alt="Steak Tacos with Homemade Guac" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Steak Tacos with Homemade Guac</h3>
+        <p>Seared, sliced steak in warm tortillas with chunky homemade guacamole, diced onion, coriander and lime.</p>
+        <div class="collection-recipe-meta">30–40 mins</div>
+        <span class="tag">Tacos</span>
+      </div>
+    </a>
+  </div>
 </main>
 
 <footer>
@@ -121,6 +221,6 @@
 </footer>
 
 <script src="scripts/chat-config.js?v=20260808"></script>
-<script src="scripts/nav.js?v=20260808"></script>
+<script src="scripts/nav.js?v=20261202"></script>
 </body>
 </html>

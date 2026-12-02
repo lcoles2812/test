@@ -439,7 +439,7 @@ function createRecipeCard(recipe) {
     const tags = (recipe.tags || []).slice(0, 1).map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ');
     
     card.innerHTML = `
-        <img src="${recipe.image || 'images/placeholder.png'}" alt="${recipe.title}" class="recipe-image" loading="lazy">
+        <img src="${(recipe.image || 'images/placeholder.png').replace(/^images\/(?!thumbs\/)/, 'images/thumbs/')}" alt="${recipe.title}" class="recipe-image" loading="lazy">
         <div class="recipe-content">
             <h3>${recipe.title}</h3>
             <p>${recipe.excerpt}</p>
@@ -631,7 +631,7 @@ if (urlQuery) {
 }
 
 // Fetch the site-wide index for better search coverage, bypassing stale cache
-fetch('recipes/recipes.json?v=20260806', { cache: 'no-store' })
+fetch('recipes/recipes.json?v=20261202')
     .then(r => r.json())
     .then(data => {
         recipeIndex = data;
@@ -645,6 +645,6 @@ fetch('recipes/recipes.json?v=20260806', { cache: 'no-store' })
 </script>
 
 <script src="scripts/chat-config.js?v=20260808"></script>
-<script src="scripts/nav.js?v=20260808"></script>
+<script src="scripts/nav.js?v=20261202"></script>
 </body>
 </html>

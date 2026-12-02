@@ -45,6 +45,51 @@
 <script>
   window.COMMON_TABLE_COLLECTION = { tag: "slow cook" };
 </script>
+<script type="application/ld+json" id="collection-item-list">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Slow Cook Recipes",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beef Ragù",
+      "url": "https://commontablekitchen.com.au/recipes/beef-ragu.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Braised Lamb Leg with Balsamic, Garlic & Thyme",
+      "url": "https://commontablekitchen.com.au/recipes/braised-lamb-leg.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Coconut Braised Beef Red Curry",
+      "url": "https://commontablekitchen.com.au/recipes/coconut-braised-beef-red-curry.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Pulled Beef Tacos",
+      "url": "https://commontablekitchen.com.au/recipes/pulled-beef-tacos.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Slow Cooked Beef Chilli Con Carne",
+      "url": "https://commontablekitchen.com.au/recipes/chilli-con-carne.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Taiwanese Braised Beef Noodle Soup",
+      "url": "https://commontablekitchen.com.au/recipes/taiwanese-beef-noodle-soup.html"
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
@@ -95,8 +140,63 @@
 </header>
 
 <main class="container">
-  <p class="collection-count" id="collectionCount"></p>
-  <div class="recipe-grid" id="collectionGrid"></div>
+  <p class="collection-count" id="collectionCount">6 recipes</p>
+  <div class="recipe-grid" id="collectionGrid">
+    <a class="recipe-card" href="recipes/beef-ragu.html">
+      <img src="images/thumbs/ragu.jpg" width="800" height="797" alt="Beef Ragù" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Beef Ragù</h3>
+        <p>A slow-braised beef ragù made with chuck or short rib, shredded into a rich tomato sauce and tossed through pappardelle.</p>
+        <div class="collection-recipe-meta">3–3.5 hrs</div>
+        <span class="tag">Comfort food</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/braised-lamb-leg.html">
+      <img src="images/thumbs/braised-lamb-leg-mash.jpg" width="800" height="818" alt="Braised Lamb Leg with Balsamic, Garlic &amp; Thyme" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Braised Lamb Leg with Balsamic, Garlic &amp; Thyme</h3>
+        <p>A whole lamb leg seared then braised for hours in balsamic, garlic and thyme until it falls apart, shredded over buttery mash with a rich reduced sauce.</p>
+        <div class="collection-recipe-meta">4.5–5 hrs</div>
+        <span class="tag">Comfort food</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/coconut-braised-beef-red-curry.html">
+      <img src="images/thumbs/coconut%20beef.jpeg" width="800" height="788" alt="Coconut Braised Beef Red Curry" class="recipe-image">
+      <div class="recipe-content">
+        <h3>Coconut Braised Beef Red Curry</h3>
+        <p>Beef chuck slowly braised in coconut milk and red curry paste with lemongrass, garlic and green beans, finished with fish sauce, palm sugar and lime.</p>
+        <div class="collection-recipe-meta">3.5–4 hrs</div>
+        <span class="tag">Slow cook</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/pulled-beef-tacos.html">
+      <img src="images/thumbs/taco.jpg" width="800" height="593" alt="Pulled Beef Tacos" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Pulled Beef Tacos</h3>
+        <p>Rich chipotle beef that pulls apart and keeps well for taco night or leftovers.</p>
+        <div class="collection-recipe-meta">2–3 hrs</div>
+        <span class="tag">Comfort food</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/chilli-con-carne.html">
+      <img src="images/thumbs/chilli-con-carne.jpg" width="800" height="775" alt="Slow Cooked Beef Chilli Con Carne" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Slow Cooked Beef Chilli Con Carne</h3>
+        <p>Smoky beef chilli with chipotle and black beans, simmered low and slow and topped with sour cream and coriander.</p>
+        <div class="collection-recipe-meta">About 3 hrs</div>
+        <span class="tag">Slow cook</span>
+      </div>
+    </a>
+    <a class="recipe-card" href="recipes/taiwanese-beef-noodle-soup.html">
+      <img src="images/thumbs/beefnoodles.jpg" width="766" height="744" alt="Taiwanese Braised Beef Noodle Soup" class="recipe-image" loading="lazy">
+      <div class="recipe-content">
+        <h3>Taiwanese Braised Beef Noodle Soup</h3>
+        <p>Beef shank braised for hours in a rich, spiced broth with doubanjiang and star anise, ladled over wheat noodles with bok choy.</p>
+        <div class="collection-recipe-meta">2.5–3 hrs</div>
+        <span class="tag">Comfort food</span>
+      </div>
+    </a>
+  </div>
 </main>
 
 <footer>
@@ -121,6 +221,6 @@
 </footer>
 
 <script src="scripts/chat-config.js?v=20260808"></script>
-<script src="scripts/nav.js?v=20260808"></script>
+<script src="scripts/nav.js?v=20261202"></script>
 </body>
 </html>
