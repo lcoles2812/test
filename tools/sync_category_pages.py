@@ -14,6 +14,8 @@ It also:
   cards on these pages at them;
 - shows protein and estimated cost per serve (the "protein" and
   "costPerServe" fields in recipes.json) on recipe pages and cards;
+- adds "Kitchen Gear I Use" Amazon affiliate links (recipes/gear.json) to
+  the recipes that use each item, and refreshes kitchen-gear.html;
 - writes the recipe cards straight into the HTML of the collection pages
   (High Protein, Fast, ...), so search engines see the recipes and links
   without having to run JavaScript.
@@ -203,6 +205,72 @@ def sync_recipe_highlights(recipes):
     print(f"recipe pages: protein/cost updated on {updated}")
 
 
+AFFILIATE_NOTE = "As an Amazon Associate I earn from qualifying purchases."
+GEAR_PAGE = "kitchen-gear.html"
+
+
+def gear_link(item, label):
+    e = lambda text: html.escape(str(text), quote=True)
+    return (f'<a href="{e(item["url"])}" target="_blank" rel="sponsored nofollow noopener" '
+            f'data-affiliate="{e(item["id"])}">{e(label)}</a>')
+
+
+def sync_gear(recipes):
+    """Add a "Kitchen Gear I Use" box (Amazon affiliate links) to recipes, and refresh kitchen-gear.html."""
+    if not os.path.exists("recipes/gear.json"):
+        return
+    gear = json.load(open("recipes/gear.json", encoding="utf-8"))
+    titles = {r["url"][len("recipes/"):-len(".html")]: r["title"] for r in recipes}
+    for item in gear:
+        for slug in item["recipes"]:
+            if slug not in titles:
+                print(f"  note: gear '{item['id']}' lists unknown recipe '{slug}'")
+
+    updated = 0
+    for slug in titles:
+        path = f"recipes/{slug}.html"
+        if not os.path.exists(path):
+            continue
+        page = original = open(path, encoding="utf-8").read()
+        page = re.sub(r'[ \t]*<section class="recipe-gear">.*?</section>\n\n', "", page, flags=re.S)
+        items = [g for g in gear if slug in g["recipes"]]
+        if items:
+            anchor = (re.search(r'\n([ \t]*)<h2 class="section-title">Frequently Asked Questions</h2>', page)
+                      or re.search(r'\n([ \t]*)<h2 class="section-title">Related Recipes</h2>', page))
+            if anchor:
+                ind = anchor.group(1)
+                lines = [f'{ind}<section class="recipe-gear">',
+                         f'{ind}  <h2 class="section-title">Kitchen Gear I Use</h2>',
+                         f'{ind}  <ul class="gear-list">']
+                lines += [f'{ind}    <li>{gear_link(g, g["name"])}: {html.escape(g["blurb"])}</li>' for g in items]
+                lines += [f'{ind}  </ul>',
+                          f'{ind}  <p class="affiliate-note">{AFFILIATE_NOTE} <a href="../{GEAR_PAGE}">See all the gear I use</a>.</p>',
+                          f'{ind}</section>', "", ""]
+                page = page[:anchor.start() + 1] + "\n".join(lines) + page[anchor.start() + 1:]
+            else:
+                print(f"  note: nowhere to put gear in {path}")
+        if page != original:
+            open(path, "w", encoding="utf-8").write(page)
+            updated += 1
+
+    if os.path.exists(GEAR_PAGE):
+        page = open(GEAR_PAGE, encoding="utf-8").read()
+        cards = []
+        for g in gear:
+            used = [f'<a href="recipes/{s}.html">{html.escape(titles[s])}</a>' for s in g["recipes"] if s in titles]
+            cards.append(
+                '  <article class="gear-card">\n'
+                f'    <h2>{html.escape(g["name"])}</h2>\n'
+                f'    <p>{html.escape(g["blurb"])}</p>\n'
+                f'    <p class="gear-buy">{gear_link(g, "View on Amazon")}</p>\n'
+                + (f'    <p class="gear-used">Used in: {", ".join(used)}</p>\n' if used else "")
+                + '  </article>\n')
+        block = "<!-- gear-list:start -->\n" + "".join(cards) + "  <!-- gear-list:end -->"
+        page = re.sub(r"<!-- gear-list:start -->.*?<!-- gear-list:end -->", lambda m: block, page, flags=re.S)
+        open(GEAR_PAGE, "w", encoding="utf-8").write(page)
+    print(f"gear: {len(gear)} items, recipe pages updated: {updated}")
+
+
 def image_size_attrs(path):
     """width/height attributes for a local image, so the browser can reserve space."""
     try:
@@ -273,6 +341,7 @@ def main():
     for filename, config in COLLECTIONS:
         sync_collection(filename, config, recipes)
     sync_recipe_highlights(recipes)
+    sync_gear(recipes)
 
 
 if __name__ == "__main__":
