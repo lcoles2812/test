@@ -3,15 +3,22 @@
     "id": "wok",
     "name": "Flat-bottom wok",
     "blurb": "A flat base sits properly on a home stove, so the whole pan gets screaming hot. It's what I use for every stir-fry and for browning mince fast.",
-    "url": "https://www.amazon.com.au/s?k=flat+bottom+carbon+steel+wok&tag=commontable-22",
+    "url": "https://www.amazon.com.au/dp/B084DQYNNM?tag=commontable-22",
     "recipes": ["drunken-noodles", "thai-basil-beef", "peanut-noodles", "korean-beef-mince-rice-bowl", "sticky-beef-mince", "panang-curry", "thai-red-chicken-curry"]
   },
   {
     "id": "scanpan",
     "name": "Scanpan frying pan",
     "blurb": "A heavy, even-heating non-stick pan that still gets a proper sear. My go-to for steak, crispy-skin salmon and chicken thighs.",
-    "url": "https://www.amazon.com.au/s?k=scanpan+frying+pan&tag=commontable-22",
+    "url": "https://www.amazon.com.au/dp/B0089WFKZ6?tag=commontable-22",
     "recipes": ["steak-mash", "steak-bowl", "steak-tacos", "crispy-skin-salmon-mash-carrots-spinach", "salmon-couscous-bowl", "halal-chicken-over-rice", "paprika-chicken-romesco", "chicken-pesto-pasta", "lemon-broccolini-pasta", "beef-burger", "chicken-taco", "chorizo-tacos"]
+  },
+  {
+    "id": "stock-pot",
+    "name": "Heavy-based stock pot",
+    "blurb": "A big, heavy pot that holds a steady low simmer without catching on the bottom. It's what I use for slow braises, curries and big batches of chilli for the freezer.",
+    "url": "https://www.amazon.com.au/dp/B0089WFR0Y?tag=commontable-22",
+    "recipes": ["chilli-con-carne", "beef-ragu", "taiwanese-beef-noodle-soup", "pulled-beef-tacos", "braised-lamb-leg", "butternut-squash-chicken-curry", "coconut-braised-beef-red-curry"]
   },
   {
     "id": "microplane",
@@ -24,14 +31,14 @@
     "id": "ricer",
     "name": "Potato ricer",
     "blurb": "The secret to smooth, lump-free mash without it turning gluey. Works for sweet potato too.",
-    "url": "https://www.amazon.com.au/s?k=potato+ricer&tag=commontable-22",
+    "url": "https://www.amazon.com.au/dp/B0GQQ7QF2N?tag=commontable-22",
     "recipes": ["steak-mash", "braised-lamb-leg", "crispy-skin-salmon-mash-carrots-spinach", "chicken-shawarma-sweet-potato"]
   },
   {
     "id": "dough-cutter",
     "name": "Dough cutter with wooden handle",
     "blurb": "I use it as a bench scraper: it scoops chopped veg straight into the pan, divides dough and cleans the board in one swipe.",
-    "url": "https://amzn.to/4ipu9rx",
+    "url": "https://www.amazon.com.au/dp/B0017HUR9E?tag=commontable-22",
     "recipes": ["lamb-pitta", "spiced-beef-meatball-bowl", "chilli-con-carne", "beef-keema-matar", "bolognese"]
   }
 ]
