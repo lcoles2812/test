@@ -155,7 +155,7 @@ def render(spec):
 <script type="application/ld+json">
 {json.dumps(crumbs, ensure_ascii=False, indent=2)}
 </script>
-<link rel="stylesheet" href="../styles.css?v={spec.get('cssVersion', '20261203')}">
+<link rel="stylesheet" href="../styles.css?v={spec.get('cssVersion', '20261204')}">
 {GTAG}</head>
 
 {NAV}<section class="recipe-hero">
