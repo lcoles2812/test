@@ -1,0 +1,37 @@
+[
+  {
+    "id": "wok",
+    "name": "Flat-bottom wok",
+    "blurb": "A flat base sits properly on a home stove, so the whole pan gets screaming hot. It's what I use for every stir-fry and for browning mince fast.",
+    "url": "https://www.amazon.com.au/s?k=flat+bottom+carbon+steel+wok&tag=commontable-22",
+    "recipes": ["drunken-noodles", "thai-basil-beef", "peanut-noodles", "korean-beef-mince-rice-bowl", "sticky-beef-mince", "panang-curry", "thai-red-chicken-curry"]
+  },
+  {
+    "id": "scanpan",
+    "name": "Scanpan frying pan",
+    "blurb": "A heavy, even-heating non-stick pan that still gets a proper sear. My go-to for steak, crispy-skin salmon and chicken thighs.",
+    "url": "https://www.amazon.com.au/s?k=scanpan+frying+pan&tag=commontable-22",
+    "recipes": ["steak-mash", "steak-bowl", "steak-tacos", "crispy-skin-salmon-mash-carrots-spinach", "salmon-couscous-bowl", "halal-chicken-over-rice", "paprika-chicken-romesco", "chicken-pesto-pasta", "lemon-broccolini-pasta", "beef-burger", "chicken-taco", "chorizo-tacos"]
+  },
+  {
+    "id": "microplane",
+    "name": "Microplane grater",
+    "blurb": "Zests lemons and limes, grates garlic and ginger to a paste, and turns parmesan into fluffy snow. One of the most-used tools in my kitchen.",
+    "url": "https://www.amazon.com.au/s?k=microplane+zester+grater&tag=commontable-22",
+    "recipes": ["lemon-broccolini-pasta", "chicken-taco", "chicken-shawarma-sweet-potato", "korean-beef-mince-rice-bowl", "carbonara", "chicken-tikka", "drunken-noodles", "peanut-noodles", "chicken-sundried-tomato-spinach-risotto", "lamb-pitta", "creamy-tomato-ravioli", "one-pot-creamy-paprika-beef-pasta"]
+  },
+  {
+    "id": "ricer",
+    "name": "Potato ricer",
+    "blurb": "The secret to smooth, lump-free mash without it turning gluey. Works for sweet potato too.",
+    "url": "https://www.amazon.com.au/s?k=potato+ricer&tag=commontable-22",
+    "recipes": ["steak-mash", "braised-lamb-leg", "crispy-skin-salmon-mash-carrots-spinach", "chicken-shawarma-sweet-potato"]
+  },
+  {
+    "id": "dough-cutter",
+    "name": "Dough cutter with wooden handle",
+    "blurb": "I use it as a bench scraper: it scoops chopped veg straight into the pan, divides dough and cleans the board in one swipe.",
+    "url": "https://amzn.to/4ipu9rx",
+    "recipes": ["lamb-pitta", "spiced-beef-meatball-bowl", "chilli-con-carne", "beef-keema-matar", "bolognese"]
+  }
+]

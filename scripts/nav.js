@@ -1420,3 +1420,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     host.insertBefore(box, before);
 });
+
+// Record clicks on Amazon affiliate links in Google Analytics, so we can see
+// which products and pages earn.
+document.addEventListener("click", (event) => {
+    const link = event.target.closest && event.target.closest("a[data-affiliate]");
+    if (!link || typeof window.gtag !== "function") return;
+    window.gtag("event", "affiliate_click", {
+        item_id: link.dataset.affiliate,
+        page_path: window.location.pathname
+    });
+});
