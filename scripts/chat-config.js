@@ -26,7 +26,7 @@ window.COMMON_TABLE_CHAT_SETTINGS = {
 //               form's action address (it contains "list-manage.com").
 //   Buttondown: https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME
 window.COMMON_TABLE_NEWSLETTER = {
-	formAction: "",
+	formAction: "https://buttondown.com/api/emails/embed-subscribe/commontableadmin",
 	heading: "Get a free weekly meal plan",
 	blurb: "High-protein dinners under $5 a serve, with a shopping list, in your inbox every week. No spam, unsubscribe any time."
 };

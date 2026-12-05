@@ -1415,6 +1415,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = box.querySelector("form");
     form.action = action;
     form.querySelector("input").name = fieldName;
+    if (/buttondown\.(com|email)/.test(action)) {
+        // Buttondown's embed form marks sign-ups from other sites with embed=1.
+        const embed = document.createElement("input");
+        embed.type = "hidden";
+        embed.name = "embed";
+        embed.value = "1";
+        form.appendChild(embed);
+    }
 
     form.addEventListener("submit", () => {
         if (typeof window.gtag === "function") {
