@@ -310,14 +310,22 @@ function initMealRoulette() {
 
     function formatSingleItem(parsed, multiplier) {
         if (multiplier === 1 || parsed.quantity === null) return parsed.raw;
-        const scaledQty = parsed.quantity * multiplier;
+        let scaledQty = parsed.quantity * multiplier;
+        let unit = parsed.unit;
+        // 1000g reads better as 1kg (and 1500ml as 1.5L) once scaled up.
+        const bigUnit = { g: "kg", gram: "kg", grams: "kg", ml: "l" }[unit];
+        if (bigUnit && scaledQty >= 1000) {
+            scaledQty /= 1000;
+            unit = bigUnit;
+        }
         const prefix = parsed.approx ? "~" : "";
-        const qtyStr = trimNum(roundForDisplay(scaledQty, parsed.unitFamily, parsed.unit));
-        if (!parsed.unit) {
+        const qtyStr = trimNum(roundForDisplay(scaledQty, parsed.unitFamily, unit));
+        if (!unit) {
             return `${prefix}${qtyStr} ${parsed.name}`.replace(/\s+/g, " ").trim();
         }
-        const spacer = ATTACHED_UNITS.includes(parsed.unit) ? "" : " ";
-        return `${prefix}${qtyStr}${spacer}${parsed.unit} ${parsed.name}`.replace(/\s+/g, " ").trim();
+        const spacer = ATTACHED_UNITS.includes(unit) ? "" : " ";
+        const unitLabel = unit === "l" ? "L" : unit;
+        return `${prefix}${qtyStr}${spacer}${unitLabel} ${parsed.name}`.replace(/\s+/g, " ").trim();
     }
 
     function formatMergedQuantity(totalBase, familyKey, coreName, approx) {
