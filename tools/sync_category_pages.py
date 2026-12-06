@@ -171,7 +171,7 @@ def highlights_html(recipe):
     if recipe.get("protein"):
         items.append(f'<li><strong>{recipe["protein"]}g</strong> protein a serve</li>')
     if recipe.get("costPerServe"):
-        items.append(f'<li title="Estimated from regular Woolworths prices, counting the amount of each ingredient used">'
+        items.append(f'<li title="Estimated from regular Coles and Woolworths prices, counting the amount of each ingredient used">'
                      f'<strong>~{fmt_cost(recipe["costPerServe"])}</strong> a serve</li>')
     if not items:
         return ""
