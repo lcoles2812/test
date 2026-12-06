@@ -104,7 +104,9 @@ def card_meta(recipe):
     if recipe.get("protein"):
         parts.append(f'{recipe["protein"]}g protein')
     if recipe.get("costPerServe"):
-        parts.append(f'~{fmt_cost(recipe["costPerServe"])} a serve')
+        parts.append(f'~{fmt_cost(recipe["costPerServe"])} AUD'
+                     + (f' / £{recipe["costPerServeGBP"]:.2f}' if recipe.get("costPerServeGBP") else "")
+                     + ' a serve')
     return " • ".join(p for p in parts if p)
 
 
@@ -171,8 +173,11 @@ def highlights_html(recipe):
     if recipe.get("protein"):
         items.append(f'<li><strong>{recipe["protein"]}g</strong> protein a serve</li>')
     if recipe.get("costPerServe"):
-        items.append(f'<li title="Estimated from regular Coles and Woolworths prices, counting the amount of each ingredient used">'
-                     f'<strong>~{fmt_cost(recipe["costPerServe"])}</strong> a serve</li>')
+        items.append(f'<li title="Estimated from regular Coles and Woolworths prices in Australian dollars, counting the amount of each ingredient used">'
+                     f'<strong>~{fmt_cost(recipe["costPerServe"])} AUD</strong> a serve</li>')
+        if recipe.get("costPerServeGBP"):
+            items.append(f'<li title="Estimated from regular Tesco and Sainsbury&#39;s prices in pounds, counting the amount of each ingredient used">'
+                         f'<strong>~£{recipe["costPerServeGBP"]:.2f}</strong> a serve in the UK</li>')
     if not items:
         return ""
     return '<ul class="recipe-highlights" aria-label="Per serve">' + "".join(items) + "</ul>\n"

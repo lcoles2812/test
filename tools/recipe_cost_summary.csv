@@ -1,45 +1,45 @@
-slug,recipe,serves,old $/serve,batch $,new $/serve,change
-bbq-fish-prawns,BBQ Fish & King Prawns with Mango Orzo,4,13.05,52.29,13.07,+0.02
-taiwanese-beef-noodle-soup,Taiwanese Braised Beef Noodle Soup,4,9.65,38.69,9.67,+0.02
-chicken-quinoa-crunch-salad,Fresh Chicken Power Bowl,4,6.05,24.28,6.07,+0.02
-chicken-pesto-pasta,Chicken Pesto Pasta,4,6.55,26.27,6.57,+0.02
-one-pot-creamy-paprika-beef-pasta,One Pot Creamy Paprika Beef Pasta,5,4.30,21.59,4.32,+0.02
-braised-lamb-leg,"Braised Lamb Leg with Balsamic, Garlic & Thyme",6,7.40,44.50,7.42,+0.02
-drunken-noodles,Pad Kee Mao (Drunken Noodles),4,3.85,15.45,3.86,+0.01
-steak-tacos,Steak Tacos with Homemade Guac,4,6.95,27.84,6.96,+0.01
-lemon-broccolini-pasta,Lemon Garlic Chilli Broccolini Pasta,2,5.25,10.52,5.26,+0.01
-beef-mince-burrito-bowl,Beef Mince Burrito Bowl,4,4.20,16.84,4.21,+0.01
-chicken-tikka,Chicken Tikka Curry,4,4.30,17.23,4.31,+0.01
-halal-chicken-over-rice,Halal Chicken Over Rice,5,5.05,25.28,5.06,+0.01
-coconut-braised-beef-red-curry,Coconut Braised Beef Red Curry,6,5.35,32.12,5.35,+0.00
-peanut-noodles,Spicy Peanut Noodles,4,3.95,15.82,3.95,+0.00
-korean-beef-mince-rice-bowl,Korean Beef Mince Rice Bowl,4,5.50,22.01,5.50,+0.00
-burrito-bowl,Burrito Bowl,4,3.55,14.21,3.55,+0.00
-beef-ragu,Beef Ragù,4,6.10,24.40,6.10,+0.00
-beef-burger,Classic Beef Burger,4,5.60,22.40,5.60,+0.00
-korean-fried-chicken,Korean Fried Chicken,4,5.30,21.20,5.30,-0.00
-chicken-shawarma-sweet-potato,Chicken Shawarma with Sweet Potato Mash,4,9.65,38.59,9.65,-0.00
-spiced-beef-meatball-bowl,Spiced Beef Meatball Bowl,6,5.65,33.88,5.65,-0.00
-thai-red-chicken-curry,Thai Red Chicken Curry,3,6.55,19.64,6.55,-0.00
-pulled-beef-tacos,Pulled Beef Tacos,4,6.60,26.38,6.59,-0.00
-butternut-squash-chicken-curry,Butternut Squash Chicken Curry,5,5.05,25.21,5.04,-0.01
-lasagne,Lasagna,6,3.45,20.64,3.44,-0.01
-paprika-chicken-romesco,Paprika Chicken with Romesco,4,7.15,28.56,7.14,-0.01
-sticky-beef-mince,Sticky Beef Mince Bowl,2,3.65,7.28,3.64,-0.01
-steak-mash,Steak Mash and Green Beans,2,12.40,24.78,12.39,-0.01
-steak-bowl,Steak and Veg,1,14.05,14.04,14.04,-0.01
-panang-curry,Panang Curry,3,5.35,16.02,5.34,-0.01
-beef-keema-matar,Beef Keema Matar,6,5.15,30.84,5.14,-0.01
-salmon-couscous-bowl,Seared Salmon Pearl Couscous Bowl,4,9.75,38.95,9.74,-0.01
-creamy-tomato-ravioli,Creamy Tomato Ravioli,2,5.55,11.08,5.54,-0.01
-chorizo-tacos,Crispy Chorizo Tacos,4,4.95,19.75,4.94,-0.01
-thai-basil-beef,Pad Kra Pao (Thai Basil Beef),4,4.15,16.55,4.14,-0.01
-chicken-taco,Chipotle Chicken Tacos,4,6.45,25.74,6.43,-0.02
-crispy-skin-salmon-mash-carrots-spinach,Crispy Skin Salmon with Sweet Potato Mash,2,13.30,26.57,13.29,-0.02
-carbonara,Authentic Spaghetti Carbonara,2,4.95,9.87,4.93,-0.02
-chilli-con-carne,Slow Cooked Beef Chilli Con Carne,8,4.10,32.68,4.08,-0.02
-bolognese,Beef Bolognese,4,3.90,15.53,3.88,-0.02
-chicken-sundried-tomato-spinach-risotto,"Chicken, Sundried Tomato & Spinach Risotto",6,4.40,26.27,4.38,-0.02
-prawn-pasta,Garlic Chilli Prawn Pasta,2,6.05,12.05,6.03,-0.02
-poke-bowl,Teriyaki Chicken Poke Bowl,2,4.90,9.75,4.88,-0.02
-lamb-pitta,Greek-Style Lamb Pitta,4,7.05,28.10,7.03,-0.02
+slug,recipe,serves,batch AUD,AUD a serve,batch GBP,GBP a serve
+lasagne,Lasagna,6,20.64,3.45,9.57,1.60
+burrito-bowl,Burrito Bowl,4,14.21,3.55,6.79,1.70
+sticky-beef-mince,Sticky Beef Mince Bowl,2,7.28,3.65,3.30,1.65
+drunken-noodles,Pad Kee Mao (Drunken Noodles),4,15.45,3.85,7.80,1.95
+bolognese,Beef Bolognese,4,15.53,3.90,7.30,1.85
+peanut-noodles,Spicy Peanut Noodles,4,15.82,3.95,8.69,2.15
+chilli-con-carne,Slow Cooked Beef Chilli Con Carne,8,32.68,4.10,15.16,1.90
+thai-basil-beef,Pad Kra Pao (Thai Basil Beef),4,16.55,4.15,7.54,1.90
+beef-mince-burrito-bowl,Beef Mince Burrito Bowl,4,16.84,4.20,7.96,2.00
+chicken-tikka,Chicken Tikka Curry,4,17.23,4.30,7.94,2.00
+one-pot-creamy-paprika-beef-pasta,One Pot Creamy Paprika Beef Pasta,5,21.59,4.30,9.88,2.00
+chicken-sundried-tomato-spinach-risotto,"Chicken, Sundried Tomato & Spinach Risotto",6,26.27,4.40,13.44,2.25
+poke-bowl,Teriyaki Chicken Poke Bowl,2,9.75,4.90,4.69,2.35
+chorizo-tacos,Crispy Chorizo Tacos,4,19.75,4.95,10.90,2.70
+carbonara,Authentic Spaghetti Carbonara,2,9.87,4.95,4.40,2.20
+butternut-squash-chicken-curry,Butternut Squash Chicken Curry,5,25.21,5.05,11.35,2.25
+halal-chicken-over-rice,Halal Chicken Over Rice,5,25.28,5.05,11.72,2.35
+beef-keema-matar,Beef Keema Matar,6,30.84,5.15,14.32,2.40
+lemon-broccolini-pasta,Lemon Garlic Chilli Broccolini Pasta,2,10.52,5.25,5.65,2.80
+korean-fried-chicken,Korean Fried Chicken,4,21.20,5.30,9.65,2.40
+panang-curry,Panang Curry,3,16.02,5.35,7.56,2.50
+coconut-braised-beef-red-curry,Coconut Braised Beef Red Curry,6,32.12,5.35,16.69,2.80
+korean-beef-mince-rice-bowl,Korean Beef Mince Rice Bowl,4,22.01,5.50,10.20,2.55
+creamy-tomato-ravioli,Creamy Tomato Ravioli,2,11.08,5.55,5.40,2.70
+beef-burger,Classic Beef Burger,4,22.40,5.60,9.75,2.45
+spiced-beef-meatball-bowl,Spiced Beef Meatball Bowl,6,33.88,5.65,14.88,2.50
+chicken-quinoa-crunch-salad,Fresh Chicken Power Bowl,4,24.28,6.05,11.40,2.85
+prawn-pasta,Garlic Chilli Prawn Pasta,2,12.05,6.05,5.78,2.90
+beef-ragu,Beef Ragù,4,24.40,6.10,12.90,3.25
+chicken-taco,Chipotle Chicken Tacos,4,25.74,6.45,11.38,2.85
+chicken-pesto-pasta,Chicken Pesto Pasta,4,26.27,6.55,11.92,3.00
+thai-red-chicken-curry,Thai Red Chicken Curry,3,19.64,6.55,8.47,2.80
+pulled-beef-tacos,Pulled Beef Tacos,4,26.38,6.60,14.15,3.55
+steak-tacos,Steak Tacos with Homemade Guac,4,27.84,6.95,16.37,4.10
+lamb-pitta,Greek-Style Lamb Pitta,4,28.10,7.00,19.32,4.85
+paprika-chicken-romesco,Paprika Chicken with Romesco,4,28.56,7.15,13.37,3.35
+braised-lamb-leg,"Braised Lamb Leg with Balsamic, Garlic & Thyme",6,44.50,7.40,29.14,4.85
+chicken-shawarma-sweet-potato,Chicken Shawarma with Sweet Potato Mash,4,38.59,9.65,17.47,4.35
+taiwanese-beef-noodle-soup,Taiwanese Braised Beef Noodle Soup,4,38.69,9.65,20.65,5.15
+salmon-couscous-bowl,Seared Salmon Pearl Couscous Bowl,4,38.95,9.75,16.73,4.20
+steak-mash,Steak Mash and Green Beans,2,24.78,12.40,15.68,7.85
+bbq-fish-prawns,BBQ Fish & King Prawns with Mango Orzo,4,52.29,13.05,27.86,6.95
+crispy-skin-salmon-mash-carrots-spinach,Crispy Skin Salmon with Sweet Potato Mash,2,26.57,13.30,11.14,5.55
+steak-bowl,Steak and Veg,1,14.04,14.05,8.45,8.45
