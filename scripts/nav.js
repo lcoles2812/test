@@ -880,7 +880,7 @@ function createCollectionRecipeCard(recipe) {
             <div class="collection-recipe-meta">${[
                 recipe.time,
                 recipe.protein ? `${recipe.protein}g protein` : "",
-                recipe.costPerServe ? `~$${Number(recipe.costPerServe).toFixed(2)} a serve` : ""
+                recipe.costPerServe ? `~$${Number(recipe.costPerServe).toFixed(2)} AUD` + (recipe.costPerServeGBP ? ` / £${Number(recipe.costPerServeGBP).toFixed(2)}` : "") + " a serve" : ""
             ].filter(Boolean).join(" • ")}</div>
             <span class="tag">${displayTag}</span>
         </div>

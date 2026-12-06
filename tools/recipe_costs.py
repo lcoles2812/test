@@ -1,4 +1,5 @@
-"""Line-by-line cost of every Common Table recipe at regular (non-special) Woolworths shelf prices per kg (AUD, Dec 2026).
+"""Line-by-line cost of every Common Table recipe, priced twice: in Australia (AUD, regular Coles/Woolworths
+shelf prices, Dec 2026) and in the UK (GBP, regular Tesco/Sainsbury's shelf prices, Dec 2026). Not specials.
 
 Each recipe lists (ingredient, cost of the amount the recipe uses). Pantry items are charged for the amount
 used, not the whole jar. Optional ingredients are left out. Where a dish is served on rice that the recipe
@@ -6,14 +7,15 @@ doesn't list, a 75g-uncooked serve of rice is added per person.
 Run from the site root: python3 tools/recipe_costs.py
 Writes tools/recipe_costs.csv (every line) and tools/recipe_cost_summary.csv (per recipe, the
 cost in recipes.json vs this calculation). To change a price, edit the tables below, run this, then
-copy the new per-serve figures into recipes/recipes.json and run tools/sync_category_pages.py.
+run with --apply to write the new per-serve figures (costPerServe, costPerServeGBP) into
+recipes/recipes.json, then run tools/sync_category_pages.py.
 """
-import csv, json, os
+import csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools")
 
-# ---- Price list (what you pay at the shelf, and the per-unit price used) ----
+# ---- Australian price list, AUD (what you pay at the shelf, and the per-unit price used) ----
 KG = {  # $ per kg
     "chicken thigh fillet": 16.0, "chicken breast fillet": 14.0, "chicken mince": 15.0,
     "beef mince (regular)": 15.4, "beef mince (lean/premium)": 20.0, "beef chuck": 20.0, "beef shank/short rib": 21.0,
@@ -55,14 +57,61 @@ SPOON = {  # $ per tablespoon (a teaspoon is a third)
     "ghee": 0.40, "chilli flakes": 0.30, "garlic salt": 0.30,
 }
 
-lines = []  # recipe, ingredient as written, priced as, amount, cost
+# ---- UK price list, GBP: regular Tesco/Sainsbury's shelf prices (same items, same units) ----
+KG_GBP = {  # £ per kg
+    "chicken thigh fillet": 7.25, "chicken breast fillet": 8.00, "chicken mince": 8.00,
+    "beef mince (regular)": 7.00, "beef mince (lean/premium)": 9.50, "beef chuck": 11.0, "beef shank/short rib": 12.0,
+    "rump steak": 20.0, "sirloin/porterhouse steak": 26.0, "lamb leg (boneless/sliced)": 20.0, "lamb leg (bone-in)": 11.0,
+    "salmon fillet, skin on": 18.0, "whole fish (barramundi/snapper)": 14.0, "king prawns, raw shell-on": 15.0,
+    "prawns, raw peeled": 20.0, "chorizo sausage": 12.0, "pancetta/guanciale": 20.0,
+    "Greek yoghurt": 2.50, "butter": 8.00, "parmesan": 20.0, "pecorino": 22.0, "feta": 10.0, "grated cheese": 8.00,
+    "sour cream": 5.00,
+    "rice (basmati/jasmine)": 1.90, "arborio rice": 2.50, "dried pasta": 1.50, "egg pasta (pappardelle)": 5.00,
+    "lasagne sheets": 3.50, "fresh udon/hokkien noodles": 5.00, "fresh rice noodles": 6.00, "fresh wheat noodles": 5.00,
+    "pearl couscous": 5.00, "orzo": 3.00, "quinoa": 6.00, "panko": 8.00, "plain/SR flour": 0.80, "cornflour": 4.00,
+    "sundried tomatoes": 15.0, "pine nuts": 40.0, "pumpkin seeds": 9.00, "frozen peas": 1.20, "fresh ravioli": 8.00,
+    "sweet potato": 1.50, "potatoes": 1.00, "butternut pumpkin": 1.30, "carrots": 0.70, "green beans": 5.00,
+    "baby spinach": 8.00, "broccolini": 10.0, "cherry tomatoes": 5.00, "basil": 28.0, "rocket": 8.00,
+}
+ML_GBP = {  # £ per litre
+    "stock (carton)": 1.00, "milk": 0.75, "thickened cream": 5.00, "coconut milk/cream": 2.25, "cheap wine": 8.00,
+    "Shaoxing wine": 5.00, "neutral oil (frying)": 1.80,
+}
+EACH_GBP = {
+    "onion": 0.12, "red onion": 0.20, "garlic clove": 0.05, "garlic bulb": 0.30, "capsicum": 0.70, "tomato": 0.25,
+    "Lebanese cucumber": 0.40, "continental cucumber": 0.75, "lemon": 0.35, "lime": 0.30, "spring onion stalk": 0.10,
+    "herb bunch": 0.80, "herb handful (1/2 bunch)": 0.40, "broccoli head": 0.75, "avocado": 0.80, "mango": 1.00,
+    "fresh chilli": 0.15, "jalapeno": 0.30, "egg": 0.25, "Dutch carrot": 0.25, "baby bok choy": 0.35,
+    "can tomatoes 400g": 0.50, "can black beans 400g": 0.80, "can chickpeas 400g": 0.55, "can corn (1 cup)": 0.40,
+    "small tortilla": 0.20, "corn tortilla": 0.30, "taco shell": 0.12, "brioche bun": 0.45, "cheddar slice": 0.18,
+    "gravy (packet)": 0.50, "lemongrass stalk": 0.50, "pomegranate (3/4 cup arils)": 1.30, "edamame (1 cup frozen)": 0.70,
+    "kimchi (1/2 cup)": 1.00, "guacamole (1 cup, homemade)": 1.60, "pico de gallo (1 cup, homemade)": 0.70,
+    "lettuce (2 cups)": 0.50, "whole spices (star anise, cinnamon, Sichuan pepper, bay)": 0.40,
+    "cooked chicken (450g, from a BBQ chicken)": 5.00,
+}
+SPOON_GBP = {  # £ per tablespoon
+    "ground spice / dried herb": 0.25, "olive oil": 0.10, "neutral oil": 0.03, "soy sauce": 0.06, "dark soy sauce": 0.06,
+    "oyster sauce": 0.10, "fish sauce": 0.08, "rice vinegar": 0.06, "red wine vinegar": 0.05, "balsamic vinegar": 0.08,
+    "sesame oil": 0.15, "mirin": 0.10, "honey": 0.10, "sugar": 0.02, "palm sugar": 0.10, "miso": 0.25,
+    "tomato paste": 0.05, "peanut butter": 0.07, "chipotle in adobo": 0.25, "gochujang": 0.18, "curry paste": 0.20,
+    "doubanjiang": 0.18, "chilli crisp": 0.30, "sriracha": 0.07, "mayonnaise/aioli": 0.06, "relish": 0.15,
+    "capers": 0.20, "cocoa": 0.10, "sesame seeds": 0.08, "lemon/lime juice (bottled)": 0.05, "ginger, fresh grated": 0.12,
+    "ghee": 0.25, "chilli flakes": 0.15, "garlic salt": 0.12,
+}
+TABLES = {"AUD": {"KG": KG, "ML": ML, "EACH": EACH, "SPOON": SPOON},
+          "GBP": {"KG": KG_GBP, "ML": ML_GBP, "EACH": EACH_GBP, "SPOON": SPOON_GBP}}
+for t in ("KG", "ML", "EACH", "SPOON"):
+    assert set(TABLES["AUD"][t]) == set(TABLES["GBP"][t]), (t, set(TABLES["AUD"][t]) ^ set(TABLES["GBP"][t]))
 
-def kg(item, grams): return (item, f"{grams:g}g", KG[item] * grams / 1000)
-def ml(item, mls): return (item, f"{mls:g}ml", ML[item] * mls / 1000)
-def each(item, n=1): return (item, f"x{n:g}", EACH[item] * n)
-def tbsp(item, n=1): return (item, f"{n:g} tbsp", SPOON[item] * n)
-def tsp(item, n=1): return (item, f"{n:g} tsp", SPOON[item] * n / 3)
-def rice_side(serves): return ("rice (basmati/jasmine)", f"{75*serves}g, served with", KG["rice (basmati/jasmine)"] * 0.075 * serves)
+lines = []
+
+def kg(item, grams): return (item, f"{grams:g}g", "KG", grams / 1000)
+def ml(item, mls): return (item, f"{mls:g}ml", "ML", mls / 1000)
+def each(item, n=1): return (item, f"x{n:g}", "EACH", n)
+def tbsp(item, n=1): return (item, f"{n:g} tbsp", "SPOON", n)
+def tsp(item, n=1): return (item, f"{n:g} tsp", "SPOON", n / 3)
+def rice_side(serves): return ("rice (basmati/jasmine)", f"{75*serves}g, served with", "KG", 0.075 * serves)
+def cost(line, cur): item, _, table, qty = line; return TABLES[cur][table][item] * qty
 
 C = 185  # grams of uncooked rice in a cup
 R = {
@@ -194,22 +243,38 @@ R = {
 recipes = {r["url"][8:-5]: r for r in json.load(open(os.path.join(ROOT, "recipes", "recipes.json"), encoding="utf-8"))}
 assert set(R) == set(recipes), set(recipes) ^ set(R)
 
+def nearest5(v): return round(round(v * 20) / 20, 2)
+
 rows, summary = [], []
 for slug, items in R.items():
     r = recipes[slug]
-    total = sum(c for _, _, c in items)
-    per = total / r["servings"]
-    for item, amt, c in items:
-        rows.append([r["title"], item, amt, f"{c:.2f}"])
-    rows.append([r["title"], "TOTAL (serves %d)" % r["servings"], "", f"{total:.2f}"])
-    summary.append((slug, r["title"], r["servings"], r["costPerServe"], round(total, 2), per))
+    tot = {cur: sum(cost(l, cur) for l in items) for cur in TABLES}
+    for l in items:
+        rows.append([r["title"], l[0], l[1], f"{cost(l, 'AUD'):.2f}", f"{cost(l, 'GBP'):.2f}"])
+    rows.append([r["title"], "TOTAL (serves %d)" % r["servings"], "", f"{tot['AUD']:.2f}", f"{tot['GBP']:.2f}"])
+    summary.append(dict(slug=slug, title=r["title"], serves=r["servings"],
+                        aud=nearest5(tot["AUD"] / r["servings"]), gbp=nearest5(tot["GBP"] / r["servings"]),
+                        batch_aud=tot["AUD"], batch_gbp=tot["GBP"], site_aud=r.get("costPerServe"), site_gbp=r.get("costPerServeGBP")))
 
 with open(os.path.join(OUT, "recipe_costs.csv"), "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["Recipe", "Ingredient (priced as)", "Amount", "Cost $"]); w.writerows(rows)
+    w = csv.writer(f); w.writerow(["Recipe", "Ingredient (priced as)", "Amount", "Cost AUD", "Cost GBP"]); w.writerows(rows)
 with open(os.path.join(OUT, "recipe_cost_summary.csv"), "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["slug", "recipe", "serves", "old $/serve", "batch $", "new $/serve", "change"])
-    for s in sorted(summary, key=lambda s: s[5] - s[3], reverse=True):
-        w.writerow([s[0], s[1], s[2], f"{s[3]:.2f}", f"{s[4]:.2f}", f"{s[5]:.2f}", f"{s[5]-s[3]:+.2f}"])
-for s in sorted(summary, key=lambda s: s[5] - s[3], reverse=True):
-    print(f"{s[1][:42]:<42} serves {s[2]}  old ${s[3]:>5.2f}  new ${s[5]:>5.2f}  ({s[5]-s[3]:+.2f})  batch ${s[4]:.2f}")
-print("under $5 now:", sum(1 for s in summary if s[5] < 5), "| before:", sum(1 for s in summary if s[3] < 5))
+    w = csv.writer(f)
+    w.writerow(["slug", "recipe", "serves", "batch AUD", "AUD a serve", "batch GBP", "GBP a serve"])
+    for x in sorted(summary, key=lambda x: x["aud"]):
+        w.writerow([x["slug"], x["title"], x["serves"], f"{x['batch_aud']:.2f}", f"{x['aud']:.2f}", f"{x['batch_gbp']:.2f}", f"{x['gbp']:.2f}"])
+for x in sorted(summary, key=lambda x: x["aud"]):
+    print(f"{x['title'][:42]:<42} serves {x['serves']}  ${x['aud']:>5.2f} AUD  £{x['gbp']:>5.2f}")
+print("under $5 AUD:", sum(x["aud"] < 5 for x in summary), "| under £3:", sum(x["gbp"] < 3 for x in summary))
+
+if "--apply" in sys.argv:
+    path = os.path.join(ROOT, "recipes", "recipes.json")
+    text = open(path, encoding="utf-8").read()
+    by = {x["slug"]: x for x in summary}
+    for slug, x in by.items():
+        pat = re.compile(r'("url":\s*"recipes/%s\.html",.*?"costPerServe":\s*)[0-9.]+(,\s*"costPerServeGBP":\s*[0-9.]+)?' % re.escape(slug), re.S)
+        text, k = pat.subn(lambda m: m.group(1) + f'{x["aud"]:g}, "costPerServeGBP": {x["gbp"]:g}', text, 1)
+        assert k == 1, slug
+    json.loads(text)
+    open(path, "w", encoding="utf-8").write(text)
+    print("recipes.json updated")
