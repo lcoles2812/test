@@ -101,7 +101,8 @@ def render(spec):
         "name": title,
         "datePublished": spec["datePublished"],
         "description": desc,
-        "image": image_url,
+        # 1x1, 4x3 and 16x9 crops made by tools/schema_images.py (run it after adding a recipe).
+        "image": [f"{SITE}images/schema/{slug}-{r}.jpg" for r in ("1x1", "4x3", "16x9")],
         "author": {"@type": "Organization", "name": "Common Table", "url": SITE},
         "prepTime": spec["prepTime"],
         "cookTime": spec["cookTime"],
@@ -136,6 +137,7 @@ def render(spec):
 <title>{esc(title)} | Common Table</title>
 
 <meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:title" content="{esc(title)} | Common Table">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{image_url}">

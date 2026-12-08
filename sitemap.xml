@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://commontablekitchen.com.au/</loc>
     <lastmod>2026-12-03</lastmod>
@@ -101,264 +101,352 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/ragu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/beef-ragu-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/burrito-bowl.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/burritobowl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/burrito-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chicken-quinoa-crunch-salad.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chicken%20supersalad.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chicken-quinoa-crunch-salad-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chicken-shawarma-sweet-potato.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chicken-shawarma.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chicken-shawarma-sweet-potato-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chicken-sundried-tomato-spinach-risotto.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chicken_rissoto.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chicken-sundried-tomato-spinach-risotto-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/korean-beef-mince-rice-bowl.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/Korean%20mince%20bowl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/korean-beef-mince-rice-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chicken-taco.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chicken-taco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chicken-taco-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chicken-tikka.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chicken_tikka2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chicken-tikka-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chorizo-tacos.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chorizo%20taco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chorizo-tacos-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/crispy-skin-salmon-mash-carrots-spinach.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/salmon-mash-plate.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/crispy-skin-salmon-mash-carrots-spinach-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/butternut-squash-chicken-curry.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/butternut-squash-chicken-curry.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/butternut-squash-chicken-curry-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/carbonara.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/carbonara.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/carbonara-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/bbq-fish-prawns.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/bbq-fish-prawns-mango-orzo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/bbq-fish-prawns-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/steak-tacos.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/steak-tacos.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/steak-tacos-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/beef-mince-burrito-bowl.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/beef-mince-burrito-bowl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/beef-mince-burrito-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/bolognese.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/bolognese.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/bolognese-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/one-pot-creamy-paprika-beef-pasta.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/creamy-paprika-beef-pasta.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/one-pot-creamy-paprika-beef-pasta-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/drunken-noodles.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/Drunken.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/drunken-noodles-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/korean-fried-chicken.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/korean-fried-chicken.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/korean-fried-chicken-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/lamb-pitta.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/lamb-pitta.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/lamb-pitta-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/lemon-broccolini-pasta.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/LemonPasta.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/lemon-broccolini-pasta-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/panang-curry.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/panang.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/panang-curry-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/paprika-chicken-romesco.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/Paprika%20Chicken%20with%20Romesco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/paprika-chicken-romesco-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/peanut-noodles.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/peanut%20noodles.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/peanut-noodles-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/poke-bowl.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/poke-bowl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/poke-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/prawn-pasta.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/Gamberi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/prawn-pasta-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/pulled-beef-tacos.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/taco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/pulled-beef-tacos-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/spiced-beef-meatball-bowl.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/Meatball_carrot%20and%20rice.JPG</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/spiced-beef-meatball-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/steak-bowl.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/steak.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/steak-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/sticky-beef-mince.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/stickymince.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/sticky-beef-mince-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/braised-lamb-leg.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/braised-lamb-leg-mash.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/braised-lamb-leg-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/taiwanese-beef-noodle-soup.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/beefnoodles.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/taiwanese-beef-noodle-soup-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/halal-chicken-over-rice.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/Halal%20chicken.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/halal-chicken-over-rice-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/thai-basil-beef.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/thai%20basil%20beef.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/thai-basil-beef-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/coconut-braised-beef-red-curry.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/coconut%20beef.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/coconut-braised-beef-red-curry-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/lasagne.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/lasangne.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/lasagne-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/steak-mash.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/steak-mash.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/steak-mash-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chicken-pesto-pasta.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chicken-pesto-pasta.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chicken-pesto-pasta-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/salmon-couscous-bowl.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/salmon-couscous-bowl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/salmon-couscous-bowl-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/beef-burger.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/beef-burger.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/beef-burger-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/chilli-con-carne.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/chilli-con-carne.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/chilli-con-carne-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/beef-keema-matar.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/beef-keema-matar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/beef-keema-matar-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/thai-red-chicken-curry.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/thai-red-chicken-curry.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/thai-red-chicken-curry-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/creamy-tomato-ravioli.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/creamy-tomato-ravioli.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/creamy-tomato-ravioli-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/kitchen-gear.html</loc>
