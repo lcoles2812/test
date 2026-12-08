@@ -87,6 +87,9 @@ def render(spec):
     url = f"{SITE}recipes/{slug}.html"
     image_url = f"{SITE}images/{spec['image']}"
     title, desc = spec["title"], spec["description"]
+    # Optional search-result wording; the page heading and recipe data keep title/description.
+    head_title = spec.get("seoTitle") or f"{title} | Common Table"
+    meta_desc = spec.get("metaDescription") or desc
     # Ingredients are either one flat list of [amount, unit, name], or a list of
     # {"heading": ..., "items": [...]} groups shown under their own subheadings.
     grouped = isinstance(spec["ingredients"][0], dict)
@@ -134,19 +137,19 @@ def render(spec):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(title)} | Common Table</title>
+<title>{esc(head_title)}</title>
 
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{esc(meta_desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="{esc(title)} | Common Table">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(head_title)}">
+<meta property="og:description" content="{esc(meta_desc)}">
 <meta property="og:image" content="{image_url}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)} | Common Table">
-<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:title" content="{esc(head_title)}">
+<meta name="twitter:description" content="{esc(meta_desc)}">
 <meta name="twitter:image" content="{image_url}">
 
 <link rel="canonical" href="{url}">
