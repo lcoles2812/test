@@ -5,62 +5,115 @@
   "image": "lasangne.jpeg",
   "alt": "Homemade beef lasagna",
   "datePublished": "2026-09-15",
-  "prepTime": "PT30M",
-  "cookTime": "PT1H",
-  "totalTime": "PT1H30M",
+  "prepTime": "PT25M",
+  "cookTime": "PT1H45M",
+  "totalTime": "PT2H10M",
   "servings": 6,
-  "calories": 730,
+  "calories": 930,
   "maxServings": 10,
   "recipeCategory": "Main Course",
   "recipeCuisine": "Italian",
   "keywords": "lasagna, lasagne, beef lasagna, bolognese, bechamel, baked pasta, comfort food, sunday dinner",
-  "quickStats": "1.5–2 hrs • Comfort Food",
+  "quickStats": "2–2.5 hrs • Comfort Food",
   "intro": [
     "Layers of rich beef bolognese, pasta sheets and creamy homemade bechamel, baked until bubbling and golden, then finished with fresh basil.",
-    "It's built on our Beef Bolognese, so make a big batch of that first (or use leftovers) and the lasagna itself comes together quickly.",
+    "The bolognese is made from scratch with a full kilo of beef mince, browned properly and simmered in red wine and tomatoes. Make it a day ahead if you like, and the lasagna itself comes together quickly.",
     "Don't skip the rest at the end. Ten to fifteen minutes out of the oven lets the layers set, so you get clean slices instead of a sloppy pile."
   ],
   "ingredients": [
-    [
-      1,
-      "batch",
-      "beef bolognese sauce"
-    ],
-    [
-      1,
-      "pack",
-      "lasagna sheets (about 250g)"
-    ],
-    [
-      75,
-      "g",
-      "butter"
-    ],
-    [
-      75,
-      "g",
-      "plain flour"
-    ],
-    [
-      600,
-      "ml",
-      "milk"
-    ],
-    [
-      150,
-      "g",
-      "grated cheese"
-    ],
-    [
-      1,
-      "handful",
-      "basil leaves"
-    ]
+    {
+      "heading": "Bolognese sauce",
+      "items": [
+        [
+          1,
+          "kg",
+          "beef mince"
+        ],
+        [
+          1,
+          "",
+          "onion, finely diced"
+        ],
+        [
+          1,
+          "",
+          "carrot, finely diced"
+        ],
+        [
+          3,
+          "",
+          "garlic cloves, minced"
+        ],
+        [
+          2,
+          "x 400g cans",
+          "whole tomatoes"
+        ],
+        [
+          150,
+          "ml",
+          "red wine"
+        ],
+        [
+          2,
+          "tbsp",
+          "olive oil"
+        ],
+        [
+          1,
+          "tsp",
+          "salt, plus black pepper to taste"
+        ]
+      ]
+    },
+    {
+      "heading": "Lasagna",
+      "items": [
+        [
+          1,
+          "pack",
+          "lasagna sheets (about 250g)"
+        ],
+        [
+          75,
+          "g",
+          "butter"
+        ],
+        [
+          75,
+          "g",
+          "plain flour"
+        ],
+        [
+          600,
+          "ml",
+          "milk"
+        ],
+        [
+          150,
+          "g",
+          "grated cheese"
+        ],
+        [
+          1,
+          "handful",
+          "basil leaves"
+        ]
+      ]
+    }
   ],
   "steps": [
     [
-      "Make the meat sauce",
-      "Prepare the beef bolognese sauce and let it cool slightly so it is easier to layer."
+      "Brown the mince",
+      "Heat the olive oil in a large pan over medium-high heat. Add the mince and leave it for a minute before breaking it up, so it browns deeply instead of turning grey. Remove and set aside."
+    ],
+    [
+      "Build the soffritto",
+      "In the same pan, cook the onion and carrot over medium heat for 8 to 10 minutes until soft and lightly golden, adding the garlic for the last minute."
+    ],
+    [
+      "Deglaze and simmer",
+      "Pour in the red wine, scraping up the browned bits, and simmer until reduced by about half. Add the tomatoes, crushing them with a spoon, return the mince and season with salt and pepper. Simmer uncovered on low for 30 to 45 minutes (or up to 1.5 hours for a deeper flavour), stirring now and then and adding a splash of water if it gets too thick. Let it cool slightly so it's easier to layer."
     ],
     [
       "Make the bechamel",
@@ -110,7 +163,7 @@
     [
       "bolognese",
       "Beef Bolognese",
-      "the meat sauce this lasagna is built on."
+      "a quicker version of the same sauce, served over spaghetti."
     ],
     [
       "beef-ragu",
