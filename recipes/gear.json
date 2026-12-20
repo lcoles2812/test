@@ -40,5 +40,12 @@
     "blurb": "I use it as a bench scraper: it scoops chopped veg straight into the pan, divides dough and cleans the board in one swipe.",
     "url": "https://www.amazon.com.au/dp/B0017HUR9E?tag=commontable-22",
     "recipes": ["lamb-pitta", "spiced-beef-meatball-bowl", "chilli-con-carne", "beef-keema-matar", "bolognese"]
+  },
+  {
+    "id": "lasagne-dish",
+    "name": "Baccarat Connoisseur stoneware lasagne dish",
+    "blurb": "The dish I bake my lasagna in. Stoneware holds heat evenly, so the layers cook through and the top goes golden without the edges burning, and it goes straight from the oven to the table.",
+    "url": "https://www.amazon.com.au/dp/B08Z35W7ZG?tag=commontable-22",
+    "recipes": ["lasagne"]
   }
 ]
