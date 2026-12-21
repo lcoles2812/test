@@ -438,6 +438,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://commontablekitchen.com.au/images/grilled-chicken-burger.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/grilled-chicken-burger-1x1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://commontablekitchen.com.au/recipes/kerala-chicken-curry.html</loc>
