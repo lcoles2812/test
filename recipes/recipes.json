@@ -1423,5 +1423,42 @@
       "1.5 cups basmati rice (uncooked), cooked, or flatbread",
       "1 handful fresh coriander leaves, to serve (optional)"
     ]
+  },
+  {
+    "title": "Grilled Chicken Burger",
+    "url": "recipes/grilled-chicken-burger.html",
+    "image": "images/grilled-chicken-burger.jpg",
+    "time": "About 30 mins",
+    "servings": 4,
+    "protein": 40,
+    "costPerServe": 5.6, "costPerServeGBP": 2.35,
+    "category": "weeknight",
+    "excerpt": "Paprika, garlic and lemon marinated chicken, grilled and stacked with aioli or garlic yoghurt sauce, rocket, tomato, red onion and relish.",
+    "tags": [
+      "chicken",
+      "high protein",
+      "quick",
+      "bbq",
+      "sharing"
+    ],
+    "search": "grilled chicken burger bbq thigh breast paprika garlic lemon olive oil marinade aioli garlic yoghurt sauce rocket spinach tomato red onion relish cheese brioche bun weeknight",
+    "ingredients": [
+      "600g chicken thigh fillets (about 4), or 2 large chicken breasts halved into thin steaks",
+      "2 tbsp olive oil",
+      "3 garlic cloves, minced",
+      "2 tsp smoked paprika",
+      "1 tsp salt, plus black pepper to taste",
+      "0.5 lemon, zest and juice",
+      "150g Greek yoghurt",
+      "1 small garlic clove, finely grated",
+      "1 tsp lemon juice, plus a pinch of salt",
+      "4 burger buns (brioche or wholemeal), halved",
+      "4 tbsp aioli (or the garlic yoghurt sauce above)",
+      "2 cups rocket or baby spinach",
+      "2 tomatoes, sliced",
+      "0.5 red onion, thinly sliced",
+      "4 tbsp tomato and onion relish",
+      "4 slices cheese (optional)"
+    ]
   }
 ]

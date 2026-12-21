@@ -1,0 +1,125 @@
+{
+  "slug": "grilled-chicken-burger",
+  "title": "Grilled Chicken Burger",
+  "description": "Smoky paprika, garlic and lemon marinated chicken, grilled on the BBQ or in a pan, with garlic aioli or yoghurt sauce, rocket, tomato, red onion and tomato relish in a toasted bun.",
+  "image": "grilled-chicken-burger.jpg",
+  "alt": "Grilled chicken burger with rocket, tomato, red onion and relish in a toasted bun",
+  "datePublished": "2026-12-21",
+  "prepTime": "PT15M",
+  "cookTime": "PT15M",
+  "totalTime": "PT30M",
+  "servings": 4,
+  "calories": 700,
+  "minServings": 1,
+  "maxServings": 12,
+  "recipeCategory": "Main Course",
+  "recipeCuisine": "Australian",
+  "keywords": "grilled chicken burger, chicken burger, bbq chicken burger, paprika chicken, chicken thigh burger, garlic yoghurt sauce, aioli, healthy burger, weeknight dinner",
+  "quickStats": "About 30 mins, plus marinating • Weeknight",
+  "intro": [
+    "A juicy grilled chicken burger: chicken marinated in olive oil, garlic, smoky paprika and lemon, charred on the BBQ or in a hot pan, then stacked with garlic sauce, rocket, tomato, red onion and tomato relish in a toasted bun.",
+    "Even 15 minutes in the marinade makes a difference, but a few hours in the fridge is even better. Flattening the chicken to an even thickness means it cooks quickly and stays juicy all the way through.",
+    "Use classic aioli for the full burger, or swap in a quick garlic yoghurt sauce for lighter macros and a little extra protein. Thigh is the juiciest choice; breast works too if you keep an eye on it."
+  ],
+  "ingredients": [
+    {
+      "heading": "Chicken & Marinade",
+      "items": [
+        [600, "g", "chicken thigh fillets (about 4), or 2 large chicken breasts halved into thin steaks"],
+        [2, "tbsp", "olive oil"],
+        [3, "", "garlic cloves, minced"],
+        [2, "tsp", "smoked paprika"],
+        [1, "tsp", "salt, plus black pepper to taste"],
+        [0.5, "", "lemon, zest and juice"]
+      ]
+    },
+    {
+      "heading": "Garlic Yoghurt Sauce (lighter option)",
+      "items": [
+        [150, "g", "Greek yoghurt"],
+        [1, "", "small garlic clove, finely grated"],
+        [1, "tsp", "lemon juice, plus a pinch of salt"]
+      ]
+    },
+    {
+      "heading": "To Build",
+      "items": [
+        [4, "", "burger buns (brioche or wholemeal), halved"],
+        [4, "tbsp", "aioli (or the garlic yoghurt sauce above)"],
+        [2, "cups", "rocket or baby spinach"],
+        [2, "", "tomatoes, sliced"],
+        [0.5, "", "red onion, thinly sliced"],
+        [4, "tbsp", "tomato and onion relish"],
+        [4, "", "slices cheese (optional)"]
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Marinate the chicken",
+      "If using breast, slice each one in half horizontally to make thin steaks. Mix the olive oil, garlic, smoked paprika, salt, pepper, lemon zest and juice, then coat the chicken well. Marinate for at least 15 minutes, or cover and refrigerate for up to 24 hours."
+    ],
+    [
+      "Make the sauce",
+      "If you're going lighter, stir together the yoghurt, grated garlic, lemon juice and a pinch of salt. Otherwise, have the aioli ready."
+    ],
+    [
+      "Prep the toppings",
+      "Slice the tomatoes and red onion, and wash and dry the rocket or spinach."
+    ],
+    [
+      "Grill the chicken",
+      "Heat a BBQ, grill pan or frying pan over medium-high heat. Cook the chicken for 5-6 minutes a side for thigh, or 4-5 minutes a side for thin breast steaks, until charred and cooked through (75°C in the thickest part). If using cheese, lay it on for the last minute and cover so it melts."
+    ],
+    [
+      "Rest and toast",
+      "Rest the chicken for 3 minutes while you toast the cut sides of the buns on the grill or in the pan."
+    ],
+    [
+      "Build the burgers",
+      "Spread the bottom buns with aioli or garlic yoghurt sauce, then add the rocket, chicken, tomato and red onion. Spoon relish onto the top buns, close and serve."
+    ]
+  ],
+  "nutrients": "Chicken brings plenty of lean protein along with B vitamins and zinc, and the garlic yoghurt sauce adds extra protein and calcium. Rocket or spinach, tomato and red onion add fibre, vitamin C and folate, while paprika, garlic and lemon bring their own aromatic compounds.",
+  "swaps": [
+    [
+      "Lighter burger",
+      "use the garlic yoghurt sauce instead of aioli, a wholemeal bun and skip the cheese."
+    ],
+    [
+      "Chicken breast",
+      "slice it into thin steaks so it cooks evenly, and take it off as soon as it hits 75°C."
+    ],
+    [
+      "Add some heat",
+      "add a pinch of chilli flakes or cayenne to the marinade, or a few jalapeño slices to the burger."
+    ],
+    [
+      "No bun",
+      "serve the chicken over a big salad or with chips and slaw."
+    ],
+    [
+      "Meal prep",
+      "the marinated raw chicken keeps for 24 hours in the fridge, or freeze it in the marinade for up to 3 months. Cooked chicken keeps for 3 days."
+    ]
+  ],
+  "related": [
+    [
+      "beef-burger",
+      "Classic Beef Burger",
+      "the beef version, with cheddar, aioli and relish."
+    ],
+    [
+      "paprika-chicken-romesco",
+      "Paprika Chicken with Romesco",
+      "more smoky paprika chicken."
+    ],
+    [
+      "halal-chicken-over-rice",
+      "Halal Chicken Over Rice",
+      "spiced chicken with a garlicky white sauce."
+    ]
+  ],
+  "seoTitle": "Grilled Chicken Burger (Paprika Garlic Marinade, 40g Protein)",
+  "metaDescription": "Juicy grilled chicken burger with a smoky paprika, garlic and lemon marinade, aioli or garlic yoghurt sauce, rocket, tomato and relish. 40g protein."
+}
