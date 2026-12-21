@@ -45,6 +45,7 @@ EACH = {
     "gravy (packet)": 1.50, "lemongrass stalk": 1.00, "pomegranate (3/4 cup arils)": 2.60, "edamame (1 cup frozen)": 1.00,
     "kimchi (1/2 cup)": 1.50, "guacamole (1 cup, homemade)": 3.50, "pico de gallo (1 cup, homemade)": 1.50,
     "lettuce (2 cups)": 1.00, "whole spices (star anise, cinnamon, Sichuan pepper, bay)": 0.80,
+    "curry leaves (12 leaves)": 0.75,
     "cooked chicken (450g, from a BBQ chicken)": 9.00,
 }
 SPOON = {  # $ per tablespoon (a teaspoon is a third)
@@ -87,6 +88,7 @@ EACH_GBP = {
     "gravy (packet)": 0.50, "lemongrass stalk": 0.50, "pomegranate (3/4 cup arils)": 1.30, "edamame (1 cup frozen)": 0.70,
     "kimchi (1/2 cup)": 1.00, "guacamole (1 cup, homemade)": 1.60, "pico de gallo (1 cup, homemade)": 0.70,
     "lettuce (2 cups)": 0.50, "whole spices (star anise, cinnamon, Sichuan pepper, bay)": 0.40,
+    "curry leaves (12 leaves)": 0.40,
     "cooked chicken (450g, from a BBQ chicken)": 5.00,
 }
 SPOON_GBP = {  # £ per tablespoon
@@ -233,6 +235,10 @@ R = {
      each("garlic clove", 4), tbsp("ginger, fresh grated"), each("fresh chilli", 2), tsp("ground spice / dried herb", 9),
      kg("beef mince (lean/premium)", 1000), each("can tomatoes 400g"), kg("Greek yoghurt", 120), kg("frozen peas", 300),
      tbsp("lemon/lime juice (bottled)"), each("herb handful (1/2 bunch)"), kg("rice (basmati/jasmine)", 2 * C)],
+ "kerala-chicken-curry": [kg("chicken thigh fillet", 800), tbsp("ghee", 2), tsp("ground spice / dried herb", 7.5),
+     each("whole spices (star anise, cinnamon, Sichuan pepper, bay)", 0.5), each("curry leaves (12 leaves)"), each("onion", 2),
+     each("garlic clove", 4), tbsp("ginger, fresh grated"), each("fresh chilli", 2), each("can tomatoes 400g"),
+     ml("coconut milk/cream", 150), kg("baby spinach", 50), each("herb handful (1/2 bunch)", 0.5), rice_side(4)],
  "thai-red-chicken-curry": [kg("chicken thigh fillet", 600), tbsp("neutral oil"), tbsp("curry paste", 2), ml("coconut milk/cream", 400),
      each("garlic clove", 4), each("capsicum"), each("broccoli head"), tbsp("fish sauce"), kg("basil", 10), each("herb handful (1/2 bunch)", 0.5),
      each("fresh chilli"), rice_side(3)],
