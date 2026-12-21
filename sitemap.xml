@@ -433,6 +433,22 @@
     <image:image><image:loc>https://commontablekitchen.com.au/images/schema/beef-keema-matar-1x1.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://commontablekitchen.com.au/recipes/grilled-chicken-burger.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/grilled-chicken-burger.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/grilled-chicken-burger-1x1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://commontablekitchen.com.au/recipes/kerala-chicken-curry.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/kerala-chicken-curry.jpg</image:loc></image:image>
+    <image:image><image:loc>https://commontablekitchen.com.au/images/schema/kerala-chicken-curry-1x1.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://commontablekitchen.com.au/recipes/thai-red-chicken-curry.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

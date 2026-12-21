@@ -488,6 +488,19 @@ Classic Beef Burger,tomato,x1,0.80,0.25
 Classic Beef Burger,red onion,x0.5,0.30,0.10
 Classic Beef Burger,rocket,30g,0.75,0.24
 Classic Beef Burger,TOTAL (serves 4),,22.40,9.75
+Grilled Chicken Burger,chicken thigh fillet,600g,9.60,4.35
+Grilled Chicken Burger,olive oil,2 tbsp,0.30,0.20
+Grilled Chicken Burger,garlic clove,x3,0.36,0.15
+Grilled Chicken Burger,ground spice / dried herb,2 tsp,0.30,0.17
+Grilled Chicken Burger,lemon,x0.5,0.50,0.17
+Grilled Chicken Burger,brioche bun,x4,5.00,1.80
+Grilled Chicken Burger,mayonnaise/aioli,4 tbsp,0.60,0.24
+Grilled Chicken Burger,rocket,40g,1.00,0.32
+Grilled Chicken Burger,tomato,x2,1.60,0.50
+Grilled Chicken Burger,red onion,x0.5,0.30,0.10
+Grilled Chicken Burger,relish,4 tbsp,1.20,0.60
+Grilled Chicken Burger,cheddar slice,x4,1.60,0.72
+Grilled Chicken Burger,TOTAL (serves 4),,22.36,9.32
 Slow Cooked Beef Chilli Con Carne,olive oil,3 tbsp,0.45,0.30
 Slow Cooked Beef Chilli Con Carne,beef mince (regular),1000g,15.40,7.00
 Slow Cooked Beef Chilli Con Carne,onion,x2,0.80,0.24
@@ -521,6 +534,21 @@ Beef Keema Matar,lemon/lime juice (bottled),1 tbsp,0.10,0.05
 Beef Keema Matar,herb handful (1/2 bunch),x1,1.50,0.40
 Beef Keema Matar,rice (basmati/jasmine),370g,1.29,0.70
 Beef Keema Matar,TOTAL (serves 6),,30.84,14.32
+Kerala-Style Chicken Curry,chicken thigh fillet,800g,12.80,5.80
+Kerala-Style Chicken Curry,ghee,2 tbsp,0.80,0.50
+Kerala-Style Chicken Curry,ground spice / dried herb,7.5 tsp,1.12,0.62
+Kerala-Style Chicken Curry,"whole spices (star anise, cinnamon, Sichuan pepper, bay)",x0.5,0.40,0.20
+Kerala-Style Chicken Curry,curry leaves (12 leaves),x1,0.75,0.40
+Kerala-Style Chicken Curry,onion,x2,0.80,0.24
+Kerala-Style Chicken Curry,garlic clove,x4,0.48,0.20
+Kerala-Style Chicken Curry,"ginger, fresh grated",1 tbsp,0.30,0.12
+Kerala-Style Chicken Curry,fresh chilli,x2,0.60,0.30
+Kerala-Style Chicken Curry,can tomatoes 400g,x1,1.10,0.50
+Kerala-Style Chicken Curry,coconut milk/cream,150ml,0.75,0.34
+Kerala-Style Chicken Curry,baby spinach,50g,1.25,0.40
+Kerala-Style Chicken Curry,herb handful (1/2 bunch),x0.5,0.75,0.20
+Kerala-Style Chicken Curry,rice (basmati/jasmine),"300g, served with",1.05,0.57
+Kerala-Style Chicken Curry,TOTAL (serves 4),,22.96,10.39
 Thai Red Chicken Curry,chicken thigh fillet,600g,9.60,4.35
 Thai Red Chicken Curry,neutral oil,1 tbsp,0.07,0.03
 Thai Red Chicken Curry,curry paste,2 tbsp,0.70,0.40

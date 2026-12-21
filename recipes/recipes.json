@@ -1382,5 +1382,83 @@
       "0.5 tsp cracked black pepper",
       "1 small sprig of basil (optional)"
     ]
+  },
+  {
+    "title": "Kerala-Style Chicken Curry",
+    "url": "recipes/kerala-chicken-curry.html",
+    "image": "images/kerala-chicken-curry.jpg",
+    "time": "About 1 hr",
+    "servings": 4,
+    "protein": 48,
+    "costPerServe": 5.75, "costPerServeGBP": 2.6,
+    "category": "weeknight",
+    "excerpt": "South Indian chicken thigh curry with popped mustard seeds, curry leaves, tomato and a splash of coconut milk, finished with spinach and garam masala.",
+    "tags": [
+      "curry",
+      "chicken",
+      "indian",
+      "high protein",
+      "meal prep"
+    ],
+    "search": "kerala chicken curry south indian thigh mustard seeds curry leaves cardamom ghee onion garlic ginger chilli coriander cumin turmeric tomato coconut milk spinach garam masala basmati rice flatbread",
+    "ingredients": [
+      "800g chicken thigh fillets, cut into 3-4cm pieces",
+      "2 tbsp ghee or neutral oil",
+      "1 tsp black or brown mustard seeds",
+      "3 green cardamom pods, lightly crushed (optional)",
+      "12 fresh curry leaves",
+      "2 brown onions, finely diced",
+      "4 garlic cloves, minced",
+      "1 tbsp fresh ginger, finely grated",
+      "2 red or green chillies, finely sliced",
+      "2 tsp ground coriander",
+      "2 tsp ground cumin",
+      "1 tsp ground turmeric",
+      "400g can diced tomatoes",
+      "1.5 tsp salt",
+      "100ml water",
+      "150ml coconut milk",
+      "50g baby spinach",
+      "1.5 tsp garam masala",
+      "1.5 cups basmati rice (uncooked), cooked, or flatbread",
+      "1 handful fresh coriander leaves, to serve (optional)"
+    ]
+  },
+  {
+    "title": "Grilled Chicken Burger",
+    "url": "recipes/grilled-chicken-burger.html",
+    "image": "images/grilled-chicken-burger.jpg",
+    "time": "About 30 mins",
+    "servings": 4,
+    "protein": 40,
+    "costPerServe": 5.6, "costPerServeGBP": 2.35,
+    "category": "weeknight",
+    "excerpt": "Paprika, garlic and lemon marinated chicken, grilled and stacked with aioli or garlic yoghurt sauce, rocket, tomato, red onion and relish.",
+    "tags": [
+      "chicken",
+      "high protein",
+      "quick",
+      "bbq",
+      "sharing"
+    ],
+    "search": "grilled chicken burger bbq thigh breast paprika garlic lemon olive oil marinade aioli garlic yoghurt sauce rocket spinach tomato red onion relish cheese brioche bun weeknight",
+    "ingredients": [
+      "600g chicken thigh fillets (about 4), or 2 large chicken breasts halved into thin steaks",
+      "2 tbsp olive oil",
+      "3 garlic cloves, minced",
+      "2 tsp smoked paprika",
+      "1 tsp salt, plus black pepper to taste",
+      "0.5 lemon, zest and juice",
+      "150g Greek yoghurt",
+      "1 small garlic clove, finely grated",
+      "1 tsp lemon juice, plus a pinch of salt",
+      "4 burger buns (brioche or wholemeal), halved",
+      "4 tbsp aioli (or the garlic yoghurt sauce above)",
+      "2 cups rocket or baby spinach",
+      "2 tomatoes, sliced",
+      "0.5 red onion, thinly sliced",
+      "4 tbsp tomato and onion relish",
+      "4 slices cheese (optional)"
+    ]
   }
 ]
