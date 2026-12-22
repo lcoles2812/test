@@ -208,30 +208,129 @@ def card(r, focus=(0.5, 0.5)):
     return base
 
 
+
+def serif(size, weight="Bold"):
+    path = "/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf"
+    if os.path.exists(path):
+        f = ImageFont.truetype(path, size)
+        try:
+            f.set_variation_by_name(weight)
+        except Exception:
+            pass
+        return f
+    return font(size)
+
+
+def clean_photo(r, focus=(0.5, 0.5)):
+    """Photo only, no text at all."""
+    return grade(fit_crop(load_photo(r["image"]), W, H, focus))
+
+
+POP = [  # (background, text, accent)
+    ((232, 64, 43), (255, 247, 235), (255, 214, 102)),
+    ((255, 196, 46), (30, 24, 20), (200, 40, 20)),
+    ((20, 120, 124), (255, 247, 235), (255, 214, 102)),
+]
+
+
+def pop(r, idx=0, focus=(0.5, 0.5)):
+    bg, fg, acc = POP[idx % len(POP)]
+    base = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(base)
+    f, lines = fit_title(d, r["title"], W - 120, 2, 88, 56)
+    y = 70
+    for ln in lines:
+        d.text((60, y), ln, font=f, fill=fg)
+        y += int(f.size * 1.08)
+    y += 10
+    d.text((60, y), money(r["costPerServe"]), font=font(230), fill=acc)
+    pw = d.textlength(money(r["costPerServe"]), font=font(230))
+    d.text((60 + pw + 24, y + 70), "AUD", font=font(54, "ExtraBold"), fill=fg)
+    d.text((60 + pw + 24, y + 132), "a serve", font=font(54, "ExtraBold"), fill=fg)
+    d.text((60, y + 250), f"{r['protein']}g protein  \u00b7  {r['time']}  \u00b7  \u00a3{r['costPerServeGBP']:.2f} UK",
+           font=font(36, "SemiBold"), fill=fg)
+    dia = 790
+    ph = grade(fit_crop(load_photo(r["image"]), dia, dia, focus))
+    mask = Image.new("L", (dia * 2, dia * 2), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, dia * 2 - 1, dia * 2 - 1), fill=255)
+    mask = mask.resize((dia, dia), Image.LANCZOS)
+    cx, cy = (W - dia) // 2, H - dia - 90
+    base.paste(ph, (cx, cy), mask)
+    d.text((W / 2, H - 46), "commontablekitchen.com.au", font=font(30, "SemiBold"), fill=fg, anchor="mm")
+    return base
+
+
+def editorial(r, focus=(0.5, 0.5)):
+    base = Image.new("RGB", (W, H), (248, 241, 227))
+    ink, terra = (43, 33, 28), (190, 92, 58)
+    pw, ph_h = 800, 960
+    ph = grade(fit_crop(load_photo(r["image"]), pw, ph_h, focus))
+    mask = Image.new("L", (pw * 2, ph_h * 2), 0)
+    md = ImageDraw.Draw(mask)
+    md.rectangle((0, pw, pw * 2, ph_h * 2), fill=255)
+    md.pieslice((0, 0, pw * 2, pw * 2), 180, 360, fill=255)
+    mask = mask.resize((pw, ph_h), Image.LANCZOS)
+    base.paste(ph, ((W - pw) // 2, 90), mask)
+    d = ImageDraw.Draw(base)
+    f = serif(80)
+    lines = wrap(d, r["title"], f, W - 140)
+    size = 80
+    while len(lines) > 2 and size > 50:
+        size -= 4
+        f = serif(size)
+        lines = wrap(d, r["title"], f, W - 140)
+    y = 1090
+    for ln in lines:
+        d.text((W / 2, y), ln, font=f, fill=ink, anchor="ma")
+        y += int(f.size * 1.15)
+    y += 18
+    d.line((W / 2 - 60, y, W / 2 + 60, y), fill=terra, width=4)
+    y += 34
+    d.text((W / 2, y), f"{r['protein']}g protein  \u00b7  {money(r['costPerServe'])} AUD a serve  \u00b7  {r['time']}",
+           font=font(34, "SemiBold"), fill=terra, anchor="ma")
+    d.text((W / 2, H - 70), "COMMON TABLE  \u00b7  commontablekitchen.com.au", font=font(28, "SemiBold"),
+           fill=ink, anchor="mm")
+    return base
+
+
+STYLES = ["hero", "card", "clean", "pop", "editorial"]
+
+
+def make(style, r, idx=0):
+    if style == "hero":
+        return hero(r)
+    if style == "card":
+        return card(r)
+    if style == "clean":
+        return clean_photo(r)
+    if style == "pop":
+        return pop(r, idx)
+    return editorial(r)
+
+
 ORDER = [
     "halal-chicken-over-rice", "chicken-tikka", "sticky-beef-mince", "one-pot-creamy-paprika-beef-pasta",
     "poke-bowl", "beef-keema-matar", "taiwanese-beef-noodle-soup", "thai-basil-beef", "bolognese",
-    "lasagne", "grilled-chicken-burger", "burrito-bowl", "beef-mince-burrito-bowl", "chilli-con-carne",
-    "drunken-noodles", "peanut-noodles", "korean-beef-mince-rice-bowl", "butternut-squash-chicken-curry",
-    "carbonara", "chicken-sundried-tomato-spinach-risotto", "kerala-chicken-curry", "thai-red-chicken-curry",
-    "korean-fried-chicken", "chorizo-tacos", "coconut-braised-beef-red-curry", "creamy-tomato-ravioli",
-    "panang-curry", "beef-burger", "spiced-beef-meatball-bowl", "chicken-pesto-pasta",
+    "lasagne", "grilled-chicken-burger", "burrito-bowl",
 ]
 BOARD = os.environ.get("PIN_BOARD", "Common Table")
 START = datetime.date(2026, 12, 23)
 SLOTS_UTC = {"hero": "09:00:00", "card": "22:00:00"}
 
 
-def title_for(kind, r):
+def title_for(style, r):
     t = r["title"]
-    if kind == "hero":
-        out = f"{t} Recipe: {r['protein']}g Protein, {money(r['costPerServe'])} AUD a Serve"
-    else:
-        out = f"How to Make {t} ({r['time']}, {money(r['costPerServe'])} AUD a Serve)"
+    out = {
+        "hero": f"{t} Recipe: {r['protein']}g Protein, {money(r['costPerServe'])} AUD a Serve",
+        "card": f"How to Make {t} ({r['time']}, {money(r['costPerServe'])} AUD a Serve)",
+        "clean": f"{t}: Free Recipe with Cost and Protein",
+        "pop": f"{t} for {money(r['costPerServe'])} AUD a Serve",
+        "editorial": f"{t} | {r['protein']}g Protein Dinner",
+    }[style]
     return out if len(out) <= 100 else out[:97].rstrip() + "..."
 
 
-def desc_for(kind, r):
+def desc_for(style, r):
     base = r["excerpt"].strip().replace(" \u2014 ", ", ")
     if not base.endswith("."):
         base += "."
@@ -240,7 +339,7 @@ def desc_for(kind, r):
     tail = " Full recipe free at commontablekitchen.com.au."
     out = base + stats + tail
     if len(out) > 500:
-        out = (stats.strip() + tail)
+        out = stats.strip() + tail
     return out
 
 
@@ -250,39 +349,51 @@ def main():
     if mode == "test":
         out = "/tmp/pintest"
         os.makedirs(out, exist_ok=True)
-        for slug in ("chicken-tikka", "lasagne", "grilled-chicken-burger"):
-            hero(recipes[slug]).save(f"{out}/hero-{slug}.jpg", quality=90)
-            card(recipes[slug]).save(f"{out}/card-{slug}.jpg", quality=90)
+        for slug in ("chicken-tikka", "grilled-chicken-burger"):
+            for st in STYLES:
+                make(st, recipes[slug], 1).save(f"{out}/t-{st}-{slug}.jpg", quality=90)
         print("ok")
         return
     outdir = os.path.join(ROOT, "pins", "v2")
     os.makedirs(outdir, exist_ok=True)
     rows = []
     n = len(ORDER)
-    for i in range(n):
-        day = START + datetime.timedelta(days=i)
-        pair = (("hero", ORDER[i]), ("card", ORDER[(i + n // 2) % n]))
-        for kind, slug in pair:
-            r = recipes[slug]
-            img = hero(r) if kind == "hero" else card(r)
-            name = f"v2-{kind}-{slug}.jpg"
-            img.save(os.path.join(outdir, name), quality=88, optimize=True)
-            rows.append({
-                "Title": title_for(kind, r),
-                "Media URL": f"{SITE}/pins/v2/{name}",
-                "Pinterest board": BOARD,
-                "Thumbnail": "",
-                "Description": desc_for(kind, r),
-                "Link": f"{SITE}/{r['url']}",
-                "Publish date": f"{day.isoformat()}T{SLOTS_UTC[kind]}",
-                "Keywords": ", ".join(r.get("tags", [])),
-            })
+    # 12 recipes x 5 styles = 60 pins. Each recipe appears once every 12 slots (6 days) in a
+    # different style each time, and the 09:00/22:00 slot alternates so style is not tied to time.
+    for k in range(n * len(STYLES)):
+        ri = k % n
+        style = STYLES[(k // n + ri) % len(STYLES)]
+        slot = "09:00:00" if (k + k // n) % 2 == 0 else "22:00:00"
+        day = START + datetime.timedelta(days=k // 2)
+        slug = ORDER[ri]
+        r = recipes[slug]
+        img = make(style, r, ri)
+        name = f"v2-{style}-{slug}.jpg"
+        img.save(os.path.join(outdir, name), quality=88, optimize=True)
+        rows.append({
+            "Title": title_for(style, r),
+            "Media URL": f"{SITE}/pins/v2/{name}",
+            "Pinterest board": BOARD,
+            "Thumbnail": "",
+            "Description": desc_for(style, r),
+            "Link": f"{SITE}/{r['url']}",
+            "Publish date": f"{day.isoformat()}T{slot}",
+            "Keywords": ", ".join(r.get("tags", [])),
+            "Style": style,
+        })
     rows.sort(key=lambda x: x["Publish date"])
     path = os.path.join(outdir, "pinterest-upload-v2.csv")
+    upload_cols = [c for c in rows[0].keys() if c != "Style"]
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=upload_cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+    # tracking sheet for the style test (not for upload)
+    with open(os.path.join(outdir, "style-test-map.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Publish date (UTC)", "Style", "Recipe link", "Image"])
+        for r in rows:
+            w.writerow([r["Publish date"], r["Style"], r["Link"], r["Media URL"].split("/")[-1]])
     print(len(rows), "pins ->", path)
 
 
